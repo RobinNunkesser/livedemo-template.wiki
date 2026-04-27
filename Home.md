@@ -2,20 +2,19 @@
 
 ## Ziel
 
-Was soll das Projekt lösen?
+CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleichtert damit den Studienalltag auf Desktop und Mobilgeräten.
 
 ## Team
 
-- Name 1
-- Name 2
+- Semesterprojekt-Team CampusFlow
 
 ## Aktueller Stand
 
-- Stand:
-- Nächster Meilenstein:
+- Stand: Projektvision, Stakeholder-Analyse und Glossar sind erstellt.
+- Nächster Meilenstein: Anforderungen und Use Cases der ersten Version spezifizieren.
 
 ## Links
 
-- Repository:
-- Board/Issues:
-- Demo:
+- Projektvision: [Projektvision](Projektvision.md)
+- Stakeholder-Analyse: [Stakeholderanalyse](Stakeholderanalyse.md)
+- Glossar: [Glossar](Glossar.md)

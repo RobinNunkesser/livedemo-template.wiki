@@ -2,7 +2,7 @@
 
 ## Ziel dieses Dokuments
 
-Das Team hält hier fest, was CampusFlow in dieser Version leisten soll und was bewusst ausgeschlossen ist. Es gibt keine vorgeschriebene Form – das Dokument gilt als ausreichend, wenn das Team klar sagen kann: „Das bauen wir, das bauen wir nicht."
+Dieses Dokument legt fest, was CampusFlow in der ersten Version leistet und was bewusst ausgeschlossen ist.
 
 ---
 

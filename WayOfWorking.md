@@ -1,5 +1,7 @@
 # Way of Working
 
+> **Teaminternes Dokument** – Inhalt ist für das Entwicklungsteam bestimmt und wird nicht aktiv mit Kunden besprochen.
+
 ## Ziel dieses Dokuments
 
 Das Team hält hier fest, wie es zusammenarbeitet. Kein Prozesshandbuch – nur die Punkte, die das Team explizit vereinbart hat.

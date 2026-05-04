@@ -1,5 +1,7 @@
 # Architekturentscheidungen
 
+> **Teaminternes Dokument** – Inhalt ist für das Entwicklungsteam bestimmt und wird nicht aktiv mit Kunden besprochen.
+
 ## Ziel dieses Dokuments
 
 Das Team hält hier die wesentlichen technischen Entscheidungen fest – mit kurzem Grund. Kein vollständiges Designdokument; es reicht, wenn das Team weiß, worauf es aufbaut.
@@ -54,4 +56,7 @@ Das Team hält hier die wesentlichen technischen Entscheidungen fest – mit kur
 
 ## Offene Punkte
 
-- Plattformwahl ist die dringlichste Entscheidung – sie bestimmt alle weiteren technischen Weichen.
+- Mensadaten: Caching-Strategie (live oder gecacht?)
+- Übungsaufgaben: Ablageort und Lademechanismus
+- Stundenplan: Datenquelle
+- Dozentenliste: Datenquelle

@@ -10,28 +10,34 @@ CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleich
 
 ## Aktueller Stand
 
-- Stand: Projektvision, Stakeholder-Analyse und Glossar sind erstellt.
-- Nächster Meilenstein: Anforderungen der ersten Version spezifizieren.
+- Scope, Backlog und Architekturentscheidungen sind festgelegt.
+- Nächster Schritt: Iterationsplanung und Beginn der Umsetzung.
 
 ## Meilensteine
-
-Abnahmen erfolgen team-intern. Eine Abstimmung mit Dozierenden ist optional und liegt im Ermessen des Teams.
-
-Die Meilensteine beschreiben angestrebte Zustände, nicht vorgeschriebene Artefakte. Wie das Team dahin gelangt, bleibt offen.
 
 | Meilenstein | Abgeschlossen, wenn ... | Status |
 |---|---|---|
 | M1 – Orientierung | Das Team hat ein gemeinsames Verständnis von Ziel, Zielgruppe und grober Ausrichtung des Projekts. | ✅ Abgeschlossen |
-| M2 – Klarheit | Das Team weiß, was in dieser Version gebaut wird und was nicht – und kann das begründen. | 🔲 Offen |
+| M2 – Klarheit | Das Team weiß, was in dieser Version gebaut wird und was nicht – und kann das begründen. | ✅ Abgeschlossen |
 | M3 – Lauffähiges Ergebnis | Die wesentlichen Funktionen laufen stabil auf Desktop und Mobilgerät und sind für die Zielgruppe nutzbar. | 🔲 Offen |
 | M4 – Abgabe | Das Ergebnis ist dokumentiert und abgabefertig. | 🔲 Offen |
 
-## Links
+---
 
-- Projektvision: [Projektvision](Projektvision.md)
-- Stakeholder-Analyse: [Stakeholderanalyse](Stakeholderanalyse.md)
-- Scope: [Scope](Scope.md)
-- Backlog: [Backlog](Backlog.md)
-- Architekturentscheidungen: [Architekturentscheidungen](Architekturentscheidungen.md)
-- Way of Working: [WayOfWorking](WayOfWorking.md)
-- Glossar: [Glossar](Glossar.md)
+## Kundengerichtete Dokumente
+
+Diese Seiten sind für Kunden und externe Beteiligte bestimmt:
+
+- [Projektvision](Projektvision.md)
+- [Stakeholderanalyse](Stakeholderanalyse.md)
+- [Scope](Scope.md)
+- [Backlog](Backlog.md)
+- [Features/Mensaplan](Features/Mensaplan.md)
+- [Glossar](Glossar.md)
+
+## Teaminterne Dokumente
+
+Diese Seiten sind für das Entwicklungsteam bestimmt und werden nicht aktiv mit Kunden besprochen:
+
+- [Architekturentscheidungen](Architekturentscheidungen.md)
+- [Way of Working](WayOfWorking.md)

@@ -50,6 +50,14 @@ Wichtiger Zwischenstand mit klaren Ergebnissen, an dem Fortschritt und Zielerrei
 
 Übersicht über aktuelle Speisenangebote und Verfügbarkeit in der Hochschulmensa. Im Projekt ist dies eine Kernfunktion für den täglichen Campus-Alltag.
 
+### Allergene
+
+Kennzeichnungspflichtige Zutaten gemäß EU-Verordnung 1169/2011. Es gibt 14 Hauptallergene, die in Speiseplänen mit Buchstaben-Codes (A–R) gekennzeichnet werden (z. B. A = Gluten, C = Ei, D = Milch/Laktose). In CampusFlow bilden die 14 Hauptallergene die Grundlage für den Mensaplan-Filter; die Auflösung der Codes in lesbare Bezeichnungen erfolgt über eine statische, eingebettete Referenzliste.
+
+### Zusatzstoffe
+
+Lebensmittelzusatzstoffe gemäß EU-Verordnung 1333/2008 und der deutschen Zusatzstoff-Zulassungsverordnung (ZZulV). In Speiseplänen werden sie mit Zahlen-Codes gekennzeichnet (z. B. 1 = mit Farbstoff, 2 = mit Konservierungsstoff). In CampusFlow bilden diese Codes die Grundlage für den Mensaplan-Filter; die Auflösung erfolgt über eine statische, eingebettete Referenzliste.
+
 ### Kursliste/Stundenplan
 
 Darstellung der relevanten Lehrveranstaltungen inklusive Zeiten und Zuordnung. Ziel ist eine schnelle Orientierung über den individuellen Studienablauf.
@@ -57,3 +65,7 @@ Darstellung der relevanten Lehrveranstaltungen inklusive Zeiten und Zuordnung. Z
 ### Dozentenliste
 
 Strukturierte Übersicht über Lehrende mit den wichtigsten Kontakt- und Zuordnungsinformationen. Sie erleichtert das Auffinden passender Ansprechpersonen.
+
+### Übungsaufgaben
+
+Lernunterstützende Aufgaben zu fachlichen Themen des Studiengangs. Im Kontext von CampusFlow bezeichnet der Begriff die Funktion, mit der Studierende einzelne Aufgaben abrufen und in einer Sitzung vollständig bearbeiten. Kein Bearbeitungsstand, keine Fortschrittsverfolgung, keine allgemeine Aufgabenverwaltung.

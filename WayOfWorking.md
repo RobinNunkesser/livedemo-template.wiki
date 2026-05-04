@@ -1,0 +1,67 @@
+# Way of Working
+
+## Ziel dieses Dokuments
+
+Das Team hält hier fest, wie es zusammenarbeitet. Kein Prozesshandbuch – nur die Punkte, die das Team explizit vereinbart hat.
+
+---
+
+## Versionskontrolle
+
+| Punkt | Vereinbarung |
+|---|---|
+| Repository | GitHub | Weit verbreitet, gute Flutter-Integration, kostenlos für Teams |
+| Branching | Direkt auf main | Kleines Team, kein paralleler Feature-Entwicklungsaufwand |
+| Merge / Review | Kein formaler Review-Prozess | Direktes Pushen auf main; Team kommuniziert Änderungen im Hauptkanal |
+
+---
+
+## Aufgabenverteilung
+
+| Punkt | Vereinbarung |
+|---|---|
+| Wo werden Aufgaben verwaltet? | GitHub Issues | Direkt am Repository, kein zusätzliches Tool nötig |
+| Wie werden Aufgaben zugeteilt? | Pull-Prinzip – freiwillig | Teammitglieder ziehen sich selbst Issues; keine feste Zuteilung |
+
+---
+
+## Kommunikation
+
+| Punkt | Vereinbarung |
+|---|---|
+| Hauptkanal | *(offen – Teamräume vorhanden)* | |
+| Regelmäßige Treffen | *(offen – nach Bedarf)* | |
+
+---
+
+## Definition of Ready
+
+Ein Issue darf erst entwickelt werden, wenn:
+
+- Ein Akzeptanzkriterium vorhanden ist
+- Scope und Verhalten der Funktion im Team geklärt sind
+
+## Definition of Done
+
+Eine Funktion gilt als fertig, wenn:
+
+- Sie auf Desktop und Mobilgerät läuft
+- Keine bekannten Fehler vorhanden sind
+- Unit Tests für die wesentliche Logik vorhanden und grün sind
+
+---
+
+## Abnahmeprozess
+
+Jedes Feature durchläuft eine formale Abnahme durch den Kunden / die Dozierenden:
+
+1. **Anforderung im Wiki** – Jedes Feature hat eine Wiki-Seite unter `Features/` mit Anforderungen und einer Abnahmetabelle (z. B. [Features/Mensaplan](Features/Mensaplan.md))
+2. **Umsetzung** – Das GitHub Issue verlinkt auf die Wiki-Seite; Akzeptanzkriterien werden im Issue abgehakt
+3. **Abnahme** – Nach Fertigstellung füllt der Kunde / die Dozierenden die Abnahmetabelle in der Wiki-Seite aus und bestätigt mit Name und Datum
+4. **Abgeschlossen** – Das GitHub Issue wird geschlossen; der Backlog-Status wird auf ✅ gesetzt
+
+---
+
+## Offene Punkte
+
+- Kommunikationskanal (Teamräume vorhanden, konkrete Plattform noch offen)

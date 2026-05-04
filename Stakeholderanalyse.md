@@ -12,24 +12,25 @@ Diese Analyse bleibt bewusst schlank und fokussiert auf die erste Projektversion
 
 | Stakeholder | Hauptziel | Einfluss | Betroffenheit | Wichtigste Erwartung | Hauptrisiko bei Nichterfüllung |
 |---|---|---|---|---|---|
-| Studierende | Studienalltag effizient organisieren | Mittel | Hoch | Schneller Zugriff auf Mensa, Stundenplan, Aufgaben | Niedrige Akzeptanz der App |
-| Dozierende | Informationen und Aufgaben klar bereitstellen | Mittel | Mittel | Verlässliche Darstellung von Kurs- und Aufgabeninfos | Zusätzlicher Kommunikationsaufwand |
+| Studierende | Studienalltag effizient organisieren | Mittel | Hoch | Schneller Zugriff auf Mensa, Stundenplan, Aufgaben; aktueller Mensaplan als täglicher Mehrwert | Niedrige Akzeptanz der App |
+| Dozierende | Informationen und Aufgaben klar bereitstellen | Mittel | Mittel | Verlässliche Darstellung von Kurs- und Aufgabeninfos; Mensaplan als nützliche Zusatzinfo | Zusätzlicher Kommunikationsaufwand |
 | Hochschulverwaltung | Einheitliche Informationsbereitstellung | Hoch | Mittel | Übersichtliche, konsistente Informationen | Inkonsistente Inhalte zwischen Kanälen |
-| IT-Betrieb der Hochschule | Stabiler und sicherer Betrieb | Hoch | Mittel | Wartbarkeit, klare Betriebsgrenzen, geringe Störanfälligkeit | Integrations- oder Betriebsprobleme |
-| Mensa/Servicebereich | Aktuelle Speiseplaninformationen bereitstellen | Niedrig | Mittel | Einfache Pflege bzw. Übernahme von Mensadaten | Veraltete oder unzuverlässige Daten |
+| IT-Betrieb der Hochschule | – (nicht involviert) | – | Niedrig | Keine Abhängigkeit angestrebt; App läuft ohne Hochschul-Infrastruktur | Kein Risiko im Projektverlauf |
+| Mensa/Servicebereich | – (nicht involviert) | – | Niedrig | Mensadaten werden über öffentlich verfügbare Quellen (z. B. OpenMensa-API) bezogen | Kein Risiko im Projektverlauf |
 | Projektteam (Entwicklung) | Umsetzbarer Scope im Semester | Hoch | Hoch | Klare Priorisierung und stabile Anforderungen | Scope Creep und Terminrisiko |
 
 ## Einfluss x Betroffenheit (Priorisierung)
 
 - Hoch Einfluss, hoch Betroffenheit: Projektteam
-- Hoch Einfluss, mittel Betroffenheit: Hochschulverwaltung, IT-Betrieb
+- Hoch Einfluss, mittel Betroffenheit: Hochschulverwaltung
 - Mittel Einfluss, hoch Betroffenheit: Studierende
 - Mittel Einfluss, mittel Betroffenheit: Dozierende
-- Niedrig Einfluss, mittel Betroffenheit: Mensa/Servicebereich
+- Nicht involviert (kein Kontakt erforderlich): IT-Betrieb der Hochschule, Mensa/Servicebereich
 
 ## Konflikte und Umgang
 
 - Wunsch nach vielen Features vs. Semesterzeit: MVP strikt auf Kernfunktionen begrenzen.
+- Mensaplan als Querschnittsfunktion: Nützlich für Studierende und Beschäftigte gleichermaßen; Datenbezug erfolgt über öffentliche Quellen (z. B. OpenMensa-API), ohne direkten Kontakt zur Mensa.
 - Komfort vs. Datenschutz/Sicherheit: Nur notwendige Daten verarbeiten und transparent machen.
 - Schnelle Entwicklung vs. Stabilität: Jede Iteration mit kurzem Funktions- und Regressionstest abschließen.
 

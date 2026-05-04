@@ -32,7 +32,7 @@ Diese Seiten sind für Kunden und externe Beteiligte bestimmt:
 - [Stakeholderanalyse](Stakeholderanalyse.md)
 - [Scope](Scope.md)
 - [Backlog](Backlog.md)
-- [Features/Mensaplan](Features/Mensaplan.md)
+- [Features/Mensaplan](Features/Mensaplan)
 - [Glossar](Glossar.md)
 
 ## Teaminterne Dokumente

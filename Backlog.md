@@ -12,7 +12,7 @@ Kommentare, Rückfragen und Feedback bitte direkt auf der jeweiligen Feature-Sei
 
 | Priorität | Feature | User Story (Kurzform) | Anforderung | Status | Issue |
 |---|---|---|---|---|---|
-| 1 | Mensaplan | Als Studierende/r möchte ich den Mensaplan für heute sehen, damit ich schnell entscheiden kann, was ich esse. | [Features/Mensaplan](Features/Mensaplan.md) | 🔲 Offen | [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) |
+| 1 | Mensaplan | Als Studierende/r möchte ich den Mensaplan für heute sehen, damit ich schnell entscheiden kann, was ich esse. | [Feature: Mensaplan](Feature-Mensaplan) | 🔲 Offen | [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) |
 | 2 | Stundenplan | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |
 | 3 | Übungsaufgaben | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |
 | 4 | Dozentenliste | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |

@@ -15,12 +15,12 @@ CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleich
 
 ## Meilensteine
 
-| Meilenstein | Abgeschlossen, wenn ... | Status |
-|---|---|---|
-| M1 – Orientierung | Das Team hat ein gemeinsames Verständnis von Ziel, Zielgruppe und grober Ausrichtung des Projekts. | ✅ Abgeschlossen |
-| M2 – Klarheit | Das Team weiß, was in dieser Version gebaut wird und was nicht – und kann das begründen. | 🔄 In Arbeit |
-| M3 – Lauffähiges Ergebnis | Die wesentlichen Funktionen laufen stabil auf Desktop und Mobilgerät und sind für die Zielgruppe nutzbar. | 🔲 Offen |
-| M4 – Abgabe | Das Ergebnis ist dokumentiert und abgabefertig. | 🔲 Offen |
+| Meilenstein | Abgeschlossen, wenn ... | Status | Kundenabnahme |
+|---|---|---|---|
+| M1 – Orientierung | Projektvision, Zielgruppe und grobe Ausrichtung sind gemeinsam verstanden und bestätigt. | ✅ Abgeschlossen | ✅ |
+| M2 – Klarheit | Scope und alle Feature-Anforderungen sind vollständig beschrieben und vom Kunden freigegeben. | 🔄 In Arbeit | ☐ |
+| M3 – Lauffähiges Ergebnis | Alle Funktionen laufen stabil auf Desktop und Mobilgerät; Abnahme je Feature erfolgt durch den Kunden. | 🔲 Offen | ☐ |
+| M4 – Abgabe | Ergebnis ist dokumentiert, abgabefertig und vom Kunden abgenommen. | 🔲 Offen | ☐ |
 
 ---
 

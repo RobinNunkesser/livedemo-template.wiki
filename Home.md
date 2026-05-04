@@ -11,14 +11,14 @@ CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleich
 ## Aktueller Stand
 
 - Scope, Backlog und Architekturentscheidungen sind festgelegt.
-- Nächster Schritt: Iterationsplanung und Beginn der Umsetzung.
+- Nächster Schritt: Verbleibende Features spezifizieren (Stundenplan, Übungsaufgaben, Dozentenliste), dann Iterationsplanung.
 
 ## Meilensteine
 
 | Meilenstein | Abgeschlossen, wenn ... | Status |
 |---|---|---|
 | M1 – Orientierung | Das Team hat ein gemeinsames Verständnis von Ziel, Zielgruppe und grober Ausrichtung des Projekts. | ✅ Abgeschlossen |
-| M2 – Klarheit | Das Team weiß, was in dieser Version gebaut wird und was nicht – und kann das begründen. | ✅ Abgeschlossen |
+| M2 – Klarheit | Das Team weiß, was in dieser Version gebaut wird und was nicht – und kann das begründen. | 🔄 In Arbeit |
 | M3 – Lauffähiges Ergebnis | Die wesentlichen Funktionen laufen stabil auf Desktop und Mobilgerät und sind für die Zielgruppe nutzbar. | 🔲 Offen |
 | M4 – Abgabe | Das Ergebnis ist dokumentiert und abgabefertig. | 🔲 Offen |
 

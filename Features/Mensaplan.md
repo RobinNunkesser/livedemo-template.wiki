@@ -1,8 +1,16 @@
 # Feature: Mensaplan
 
-## Beschreibung
+## User Story
 
-Als Studierende/r möchte ich den Mensaplan für den heutigen Tag sehen, damit ich schnell entscheiden kann, was ich in der Mensa essen möchte.
+**Als** Studierende/r  
+**möchte ich** den Mensaplan für den heutigen Tag sehen,  
+**damit ich** schnell entscheiden kann, was ich in der Mensa essen möchte.
+
+**Akzeptanzkriterien (aus Kundensicht):**
+- Ich sehe die Speisen des heutigen Tages mit Name und Preis
+- Ich kann nach Allergenen und Zusatzstoffen filtern, ohne Codes nachschlagen zu müssen
+- Gibt es heute kein Angebot (Mensa geschlossen), erhalte ich eine klare Meldung
+- Die Funktion ist auf meinem Smartphone genauso nutzbar wie am Desktop
 
 ## Anforderungen
 

@@ -55,8 +55,8 @@ Eine Funktion gilt als fertig, wenn:
 
 Jedes Feature durchläuft eine formale Abnahme durch den Kunden / die Dozierenden:
 
-1. **Anforderung im Wiki** – Jedes Feature hat eine Wiki-Seite unter `Features/` mit Anforderungen und einer Abnahmetabelle (z. B. [Features/Mensaplan](Features/Mensaplan.md))
-2. **Umsetzung** – Das GitHub Issue verlinkt auf die Wiki-Seite; Akzeptanzkriterien werden im Issue abgehakt
+1. **Anforderung im Wiki** – Jedes Feature hat eine Wiki-Seite unter `Features/` mit User Story, Anforderungen und Abnahmetabelle
+2. **Umsetzung** – Das GitHub Issue enthält nur den Wiki-Link und die technische Akzeptanzkriterien-Checkliste für den Agenten / das Entwicklungsteam; kein inhaltlicher Doppeleintrag
 3. **Abnahme** – Nach Fertigstellung füllt der Kunde / die Dozierenden die Abnahmetabelle in der Wiki-Seite aus und bestätigt mit Name und Datum
 4. **Abgeschlossen** – Das GitHub Issue wird geschlossen; der Backlog-Status wird auf ✅ gesetzt
 

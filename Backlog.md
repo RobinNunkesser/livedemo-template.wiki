@@ -2,20 +2,28 @@
 
 ## Hinweis
 
-Das Backlog wird als GitHub Issues gepflegt. Diese Seite bietet einen Überblick und verlinkt direkt auf die Issues. Kommentare, Rückfragen und Feedback bitte direkt im jeweiligen Issue hinterlassen.
+Dieses Backlog ist das primäre Planungsdokument für Kunde und Team. Es enthält alle geplanten Features mit User Story, Priorität und Status. Detaillierte Anforderungen und Abnahmetabellen befinden sich in den verlinkten Feature-Seiten.
 
-→ [Alle offenen Issues auf GitHub](https://github.com/RobinNunkesser/livedemo-template/issues)
-
----
-
-## Aktuelle Issues
-
-| # | Funktion | Titel | Anforderung (Wiki) | Status |
-|---|---|---|---|---|
-| [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) | Mensaplan | Mensaplan anzeigen | [Features/Mensaplan](Features/Mensaplan.md) | 🔲 Offen |
+Kommentare, Rückfragen und Feedback bitte direkt auf der jeweiligen Feature-Seite oder als Kommentar im zugehörigen GitHub Issue hinterlassen.
 
 ---
 
-## Priorisierung
+## Features
 
-Die Reihenfolge der Umsetzung wird im Team nach dem Pull-Prinzip entschieden. Offene Issues können frei gezogen werden, sobald sie die Definition of Ready erfüllen (Akzeptanzkriterium vorhanden, Scope geklärt).
+| Priorität | Feature | User Story (Kurzform) | Anforderung | Status | Issue |
+|---|---|---|---|---|---|
+| 1 | Mensaplan | Als Studierende/r möchte ich den Mensaplan für heute sehen, damit ich schnell entscheiden kann, was ich esse. | [Features/Mensaplan](Features/Mensaplan.md) | 🔲 Offen | [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) |
+| 2 | Stundenplan | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |
+| 3 | Übungsaufgaben | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |
+| 4 | Dozentenliste | *(noch nicht ausgearbeitet)* | – | 🔲 Offen | – |
+
+---
+
+## Statuslegende
+
+| Symbol | Bedeutung |
+|---|---|
+| 🔲 Offen | Noch nicht begonnen |
+| 🔄 In Umsetzung | Wird aktuell entwickelt |
+| 👁️ In Abnahme | Fertig, wartet auf Kundenabnahme |
+| ✅ Abgenommen | Formal abgenommen |

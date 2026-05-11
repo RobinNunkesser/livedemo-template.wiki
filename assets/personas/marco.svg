@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar Marco</title>
+  <desc id="desc">Neutraler Avatar fuer Marco mit Kalender-Symbol.</desc>
+  <rect width="256" height="256" rx="28" fill="#E8F0FE"/>
+  <circle cx="128" cy="128" r="76" fill="#2B6CB0"/>
+  <circle cx="128" cy="103" r="28" fill="#F5D7B2"/>
+  <path d="M80 168c10-24 26-34 48-34s38 10 48 34v22H80z" fill="#F5D7B2"/>
+  <path d="M94 72c8-14 24-22 34-22 18 0 33 10 38 26-12-6-24-9-37-9-13 0-24 2-35 5z" fill="#1A365D"/>
+  <rect x="166" y="164" width="56" height="56" rx="10" fill="#FFFFFF"/>
+  <rect x="166" y="174" width="56" height="10" fill="#2B6CB0"/>
+  <line x1="182" y1="164" x2="182" y2="176" stroke="#2B6CB0" stroke-width="4"/>
+  <line x1="206" y1="164" x2="206" y2="176" stroke="#2B6CB0" stroke-width="4"/>
+  <line x1="176" y1="193" x2="212" y2="193" stroke="#2B6CB0" stroke-width="4"/>
+  <line x1="176" y1="205" x2="205" y2="205" stroke="#2B6CB0" stroke-width="4"/>
+</svg>

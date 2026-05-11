@@ -12,7 +12,7 @@ Diese Funktionen sind verbindlich für die erste Version:
 
 | Funktion | Kurzbeschreibung | Fertig, wenn … |
 |---|---|---|
-| Mensaplan | Tagesaktuelle Speisepläne anzeigen | Speisen des aktuellen Tages sind sichtbar; Daten kommen aus einer öffentlichen Quelle (z. B. OpenMensa-API) |
+| Mensaplan | Tagesaktuelle Speisepläne anzeigen | Speisen des aktuellen Tages sind sichtbar; Daten kommen aus einer öffentlichen Quelle (z. B. OpenMensa-API); Allergie-/Zusatzstoff-Filter koennen lokal als Standard gespeichert werden |
 | Stundenplan / Kursliste | Übersicht der eigenen Lehrveranstaltungen | Mindestens Kursname, Zeit und Ort sind dargestellt |
 | Übungsaufgaben | Lernunterstützende Aufgaben zu Fachthemen des Studiengangs einsehen | Einzelne Aufgaben sind abrufbar; eine Aufgabe wird in einer Sitzung vollständig bearbeitet oder gar nicht |
 | Dozentenliste | Ansprechpersonen schnell finden | Name und Kontaktinfo je Dozierender sind abrufbar |
@@ -27,6 +27,7 @@ Diese Dinge werden in dieser Version bewusst nicht umgesetzt:
 - Chat, Foren oder Community-Funktionen
 - Push-Benachrichtigungen oder Kalenderexport
 - Nutzerverwaltung oder Authentifizierung (kein Login erforderlich)
+- Geraeteuebergreifende Synchronisierung persoenlicher Filtereinstellungen (nur lokale Speicherung)
 - Direkter Kontakt zu IT-Betrieb oder Mensa/Servicebereich
 
 ---

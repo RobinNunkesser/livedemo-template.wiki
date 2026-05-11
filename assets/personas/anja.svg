@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar Anja</title>
+  <desc id="desc">Neutraler Avatar fuer Anja mit Schutz-Symbol fuer Allergie-Filter.</desc>
+  <rect width="256" height="256" rx="28" fill="#FFF5E6"/>
+  <circle cx="128" cy="128" r="76" fill="#C05621"/>
+  <circle cx="128" cy="104" r="27" fill="#F7D9BF"/>
+  <path d="M83 189c7-30 25-44 45-44s38 14 45 44z" fill="#F7D9BF"/>
+  <path d="M83 94c10-16 24-24 45-24 22 0 34 9 45 24-6-24-24-39-45-39-21 0-39 15-45 39z" fill="#4A2A19"/>
+  <path d="M179 161l26 8v18c0 18-12 30-26 36-14-6-26-18-26-36v-18z" fill="#FFFFFF"/>
+  <path d="M179 172l14 4v11c0 10-6 17-14 22-8-5-14-12-14-22v-11z" fill="#C05621"/>
+  <line x1="173" y1="189" x2="178" y2="194" stroke="#FFFFFF" stroke-width="4"/>
+  <line x1="178" y1="194" x2="188" y2="184" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

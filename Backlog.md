@@ -18,7 +18,7 @@ Kommentare, Rückfragen und Feedback bitte direkt auf der jeweiligen Feature-Sei
 
 | Priorität | Feature | Use Case | Relevante Personas | Anforderung | Status | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Mensaplan | UC 1.0: Tagesmenü einsehen und filtern | Marco (Überblick), Anja (Allergie-Filter ⭐), Tim (Bilder), Sarah (A11y) | [Feature: Mensaplan](Feature-Mensaplan) | 🔲 Offen | [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) |
+| 1 | Mensaplan | UC 1.0: Tagesmenü einsehen, filtern und Standardfilter speichern (lokal) | Marco (Überblick), Anja (Allergie-Filter ⭐), Tim (Bilder), Sarah (A11y), Dr. Julia (Diät-Filter ⭐), Peter (Mobile) | [Feature: Mensaplan](Feature-Mensaplan) | 🔲 Offen | [#1](https://github.com/RobinNunkesser/livedemo-template/issues/1) |
 | 2 | Stundenplan | UC 2.0: *(noch nicht ausgearbeitet)* | Marco, Tim | – | 🔲 Offen | – |
 | 3 | Übungsaufgaben | UC 3.0: *(noch nicht ausgearbeitet)* | Alle | – | 🔲 Offen | – |
 | 4 | Dozentenliste | UC 4.0: *(noch nicht ausgearbeitet)* | Tim (Kontakte), Marco (Schnelle Info) | – | 🔲 Offen | – |
@@ -29,12 +29,14 @@ Kommentare, Rückfragen und Feedback bitte direkt auf der jeweiligen Feature-Sei
 
 Siehe [Personas-Dokumentation](Personas.md) für Details:
 
-| Persona | Profil | Kritische Features | Tech-Affinität |
+| Persona | Rolle | Kritische Features | Tech-Affinität |
 |---|---|---|---|
-| **Marco** | BA 4. Sem, Organisiert, plant täglich | Mensaplan, Stundenplan (schnell) | Hoch |
-| **Anja** | MA 2. Sem, Allergien/Intoleranzen | Mensaplan + Allergie-Filter ⭐ | Mittel |
-| **Tim** | BA (Austausch), neu, braucht Orientierung | Alle (intuitive UI, Bilder, Englisch) | Hoch |
-| **Sarah** | BA 3. Sem, Screenreader-Nutzerin | Alle (barrierefrei WCAG 2.1 AA) | Hoch |
+| **Marco** | BA-Student | Mensaplan, Stundenplan (schnell) | Hoch |
+| **Anja** | MA-Studentin | Mensaplan + Allergie-Filter ⭐ | Mittel |
+| **Tim** | BA-Student (Austausch) | Alle (intuitive UI, Bilder, Englisch) | Hoch |
+| **Sarah** | BA-Studentin | Alle (barrierefrei WCAG 2.1 AA) | Hoch |
+| **Dr. Julia** | Wissenschaftliche Mitarbeiterin | Mensaplan (Allergie/Diät-Filter ⭐) | Mittel-Hoch |
+| **Peter** | Verwaltungsmitarbeiter | Mensaplan (Mobile-First) | Mittel |
 
 ---
 

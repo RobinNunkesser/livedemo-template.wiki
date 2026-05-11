@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar Dr. Julia</title>
+  <desc id="desc">Neutraler Avatar fuer Dr. Julia mit Forschungs-Symbol.</desc>
+  <rect width="256" height="256" rx="28" fill="#F5F5FF"/>
+  <circle cx="128" cy="128" r="76" fill="#5A67D8"/>
+  <circle cx="128" cy="104" r="27" fill="#F6DCC4"/>
+  <path d="M83 188c8-30 24-43 45-43s37 13 45 43z" fill="#F6DCC4"/>
+  <path d="M90 93c8-18 20-28 38-28 17 0 30 10 37 28-1-23-18-41-37-41-20 0-36 18-38 41z" fill="#2A2F6E"/>
+  <rect x="161" y="162" width="56" height="56" rx="12" fill="#FFFFFF"/>
+  <path d="M173 202h32l-7-22h-18z" fill="#5A67D8"/>
+  <line x1="182" y1="180" x2="196" y2="180" stroke="#5A67D8" stroke-width="3"/>
+  <circle cx="189" cy="174" r="5" fill="#5A67D8"/>
+</svg>

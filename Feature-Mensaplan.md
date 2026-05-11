@@ -4,18 +4,26 @@
 
 Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und optional nach Allergenen filtern. Dies ist die **Kernfunktion von CampusFlow**.
 
-**Relevante Personas:** Marco (schneller Überblick), Anja (Allergie-Filter kritisch), Tim (Bilder + Verständnis), Sarah (Barrierefreiheit)
+**Relevante Personas:** 
+- **Marco** (schneller Überblick)
+- **Anja** (Allergie-Filter kritisch ⭐)
+- **Tim** (Bilder + Verständnis)
+- **Sarah** (Barrierefreiheit)
+- **Dr. Julia** (Allergie/Diät-Filter ⭐)
+- **Peter** (Mobile-First, pragmatisch)
 
 ---
 
 ## Use Case 3.0: Tagesmenü einsehen und filtern
 
 ### Primärer Akteur
-**Student** (alle Personas: Marco, Anja, Tim, Sarah)
+**Nutzer** (alle Personas: Marco, Anja, Tim, Sarah, Dr. Julia, Peter)
+- Studierende (Marco, Anja, Tim, Sarah)
+- Wissenschaftliche Mitarbeitende (Dr. Julia)
+- Verwaltungsmitarbeitende (Peter)
 
 ### Sekundäre Akteure
 - OpenMensa-API (Datenquelle)
-- IT-Ops (Monitoring und Fehlerbehandlung)
 
 ### Vorbedingung
 - CampusFlow-App ist auf Desktop oder Mobilgerät installiert
@@ -101,6 +109,20 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 
 4d. → **Alternate Flow 1C endet erfolgreich**: Nutzer sieht Schnittmenge der Filter
 
+### Alternate Flow 1D: Filter dauerhaft speichern (Allergene + Zusatzstoffe)
+
+**Auslöser:** Nutzer aktiviert "Als Standard speichern" im Filter-Panel
+
+4d. Nutzer speichert aktuell gewaehlte Allergene/Zusatzstoffe als Standard
+
+4e. System speichert die Auswahl **lokal auf dem Geraet** (ohne Login)
+
+4f. Bei naechstem Oeffnen des Mensaplans wendet das System die gespeicherten Filter automatisch an
+
+4g. Nutzer kann gespeicherte Filter jederzeit bearbeiten oder per "Filter zuruecksetzen" loeschen
+
+4h. → **Alternate Flow 1D endet erfolgreich**: Wiederkehrende Nutzer sparen Zeit
+
 ### Exception E1: Mensa geschlossen heute
 
 **Auslöser:** API-Daten zeigen, dass keine Speisen für heute verfügbar sind (Mensa-Flag = closed)
@@ -135,7 +157,7 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
    [Support kontaktieren] [Neu laden]
    ```
 
-3c. System loggt Fehler an Monitoring-System (für IT-Ops)
+3c. System loggt Fehler intern für Debugging/Analyse durch das Projektteam
 
 3d. Nutzer kann manuell "[Neu laden]"-Button drücken
 
@@ -180,6 +202,7 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 Nach Hauptfluss oder Alternate Flows:
 - ✅ Nutzer sieht **aktuelle Speisenliste** für heute
 - ✅ Nutzer hat optional gefiltert (nach Allergenen und/oder Kategorien)
+- ✅ Nutzer kann Allergie-/Zusatzstoff-Filter lokal dauerhaft speichern
 - ✅ Alle sichtbaren Speisen haben mindestens: Name, Kategorie, Preis, (optional) Bild
 - ✅ Allergen-Informationen sind klar und lesbar (keine Codes)
 - ✅ UI ist responsive und nutzbar auf Desktop und Smartphone
@@ -190,7 +213,7 @@ Nach Hauptfluss oder Alternate Flows:
 Nach Exception:
 - ✅ Nutzer sieht klare Fehlermeldung
 - ✅ Nutzer kann reagieren: neu laden, Support kontaktieren, oder später versuchen
-- ✅ Fehler ist an Monitoring geloggt für IT-Ops-Analyse
+- ✅ Fehler ist intern fuer das Projektteam geloggt
 
 ---
 
@@ -211,14 +234,16 @@ Nach Exception:
 | **A11** | Barrierefreiheit WCAG 2.1 AA | Exception E4 | **Muss** | Screenreader-Test, Kontrast-Check, Keyboard-Nav |
 | **A12** | Filterungen können kombiniert werden (Allergie + Kategorie) | AF 1C | **Soll** | AND-Logik funktioniert |
 | **A13** | Filter können zurückgesetzt werden | (impliziert) | **Soll** | "Clear filters"-Button oder ähnlich |
+| **A14** | Allergie-/Zusatzstoff-Filter können lokal als Standard gespeichert werden | AF 1D | **Soll** | Auswahl bleibt auf dem Gerät erhalten |
+| **A15** | Gespeicherte Filter werden beim erneuten Öffnen automatisch angewendet | AF 1D | **Soll** | Mensaplan startet mit aktivem Standardfilter |
 
 ## Nicht enthalten
 
 - ❌ Wochenvorschau (Speisen für Montag-Freitag) — aktuell nur heute
-- ❌ Gespeicherte Allergie-Profile (später möglich, aktuell zu jeder Session neu filtern)
 - ❌ Bewertungen oder Kommentare zu Speisen
 - ❌ Bestellfunktion oder Zahlungsintegration
 - ❌ Push-Benachrichtigungen für neue Menüs
+- ❌ Synchronisierung gespeicherter Filter zwischen mehreren Geräten
 
 ---
 
@@ -229,11 +254,12 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 | Story | Beschreibung | Abhängig von | Personas |
 |---|---|---|---|
 | **US 1.1** | Heute-Speisen von OpenMensa-API laden und anzeigen | – | Alle |
-| **US 1.2** | Allergen-Filter UI + Logik implementieren | US 1.1 | Anja (kritisch) |
+| **US 1.2** | Allergen-Filter UI + Logik implementieren | US 1.1 | Anja (kritisch), Dr. Julia (kritisch) |
 | **US 1.3** | Kategorien-Filter UI + Logik implementieren | US 1.1 | Marco |
 | **US 1.4** | Fehlerbehandlung (API-Timeout, Mensa geschlossen) | US 1.1 | Alle |
 | **US 1.5** | Barrierefreiheit (Screenreader, Kontraste, Keyboard) | US 1.1-1.4 | Sarah |
-| **US 1.6** | Responsive Design & Mobilgerät-Testing | US 1.1-1.5 | Alle |
+| **US 1.6** | Responsive Design & Mobilgerät-Testing (Mobile-First) | US 1.1-1.5 | Alle (Peter: Mobile kritisch) |
+| **US 1.7** | Allergie-/Zusatzstoff-Filter lokal speichern und automatisch anwenden | US 1.2 | Anja, Dr. Julia |
 
 ## Umsetzung
 
@@ -243,21 +269,23 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 
 ## Abnahme
 
-| Anforderung | Persona(s) | Erfüllt | Bemerkung |
+| Anforderung | Personas | Erfüllt | Bemerkung |
 |---|---|---|---|
 | A1 | Alle | ☐ | OpenMensa-API loaded, Daten sichtbar |
 | A2 | Alle | ☐ | Name + Preis angezeigt |
 | A3 | Alle | ☐ | Bilder/Platzhalter für alle Gerichte |
-| A4 | Anja | ☐ | 14 Allergene filterbar |
-| A5 | Anja | ☐ | Allergen-Namen lesbar, keine Codes |
+| A4 | Anja, Dr. Julia | ☐ | 14 Allergene filterbar |
+| A5 | Anja, Dr. Julia | ☐ | Allergen-Namen lesbar, keine Codes |
 | A6 | Alle | ☐ | Mensa-Geschlossen-Meldung funktioniert |
 | A7 | Alle | ☐ | API-Fehler werden angezeigt |
-| A8 | Alle | ☐ | Desktop + Mobile funktionieren |
+| A8 | Alle | ☐ | Desktop + Mobile funktionieren (Peter: Mobile-First!) |
 | A9 | Alle | ☐ | Validierung: Fehlerhafte Daten gefiltert |
-| A10 | Alle | ☐ | Responsive Design geprüft |
+| A10 | Alle | ☐ | Responsive Design geprüft (mobil prioritär) |
 | A11 | Sarah | ☐ | WCAG 2.1 AA erfüllt, Screenreader-Test |
-| A12 | Marco, Anja | ☐ | Allergie + Kategorie-Filter kombinierbar |
+| A12 | Marco, Anja, Dr. Julia | ☐ | Allergie + Kategorie-Filter kombinierbar |
 | A13 | Alle | ☐ | Filter zurücksetzen funktioniert |
+| A14 | Anja, Dr. Julia | ☐ | Standardfilter lokal speichern funktioniert |
+| A15 | Anja, Dr. Julia | ☐ | Gespeicherte Filter werden automatisch angewendet |
 
 **Abgenommen von:** *(Name)*  
 **Datum:** *(Datum)*  
@@ -271,3 +299,5 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 - **Anja**: Allergie-Filter ist **KRITISCH** — muss prominent + fehlerfrei sein
 - **Tim**: Profitiert von Bildern + intuitiver UI (Sprachbarriere)
 - **Sarah**: Muss barrierefrei (Screenreader, Kontrast, Keyboard) nutzbar sein
+- **Dr. Julia**: Allergie-Filter ist **KRITISCH** (wie Anja); zuverlässige Daten essentiell
+- **Peter**: Mobile-First erforderlich; keine Komplexität (intuitive Bedienung)

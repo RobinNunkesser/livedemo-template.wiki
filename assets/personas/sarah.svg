@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar Sarah</title>
+  <desc id="desc">Neutraler Avatar fuer Sarah mit Accessibility-Symbol.</desc>
+  <rect width="256" height="256" rx="28" fill="#FFF7FB"/>
+  <circle cx="128" cy="128" r="76" fill="#B83280"/>
+  <circle cx="128" cy="103" r="27" fill="#F7D9BF"/>
+  <path d="M82 188c9-29 25-43 46-43 21 0 37 14 46 43z" fill="#F7D9BF"/>
+  <path d="M96 90c7-16 17-25 32-25 16 0 27 8 33 25-3-21-16-37-33-37-17 0-31 16-32 37z" fill="#4A1636"/>
+  <circle cx="189" cy="188" r="28" fill="#FFFFFF"/>
+  <circle cx="189" cy="176" r="5" fill="#B83280"/>
+  <line x1="189" y1="182" x2="189" y2="201" stroke="#B83280" stroke-width="4"/>
+  <line x1="176" y1="189" x2="202" y2="189" stroke="#B83280" stroke-width="4"/>
+  <line x1="189" y1="201" x2="178" y2="216" stroke="#B83280" stroke-width="4"/>
+  <line x1="189" y1="201" x2="200" y2="216" stroke="#B83280" stroke-width="4"/>
+</svg>

@@ -8,6 +8,8 @@ Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschul
 
 ## Persona 1: Marco – Der Studienplaner
 
+![Avatar Marco](assets/personas/marco.svg)
+
 **Profil**
 - Studienphase: Bachelor, 4. Semester
 - Alter: 21
@@ -37,6 +39,8 @@ Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschul
 ---
 
 ## Persona 2: Anja – Die Allergikerin
+
+![Avatar Anja](assets/personas/anja.svg)
 
 **Profil**
 - Studienphase: Master, 2. Semester
@@ -70,6 +74,8 @@ Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschul
 
 ## Persona 3: Tim – Der Austauschstudent
 
+![Avatar Tim](assets/personas/tim.svg)
+
 **Profil**
 - Studienphase: Bachelor, Gaststudent für 1 Semester
 - Alter: 22
@@ -102,6 +108,8 @@ Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschul
 
 ## Persona 4: Sarah – Die Effiziente mit Accessibility-Fokus
 
+![Avatar Sarah](assets/personas/sarah.svg)
+
 **Profil**
 - Studienphase: Bachelor, 3. Semester
 - Alter: 20
@@ -132,14 +140,83 @@ Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschul
 
 ---
 
+## Persona 5: Dr. Julia – Die Wissenschaftliche Mitarbeiterin
+
+![Avatar Dr. Julia](assets/personas/dr-julia.svg)
+
+**Profil**
+- Position: Postdoc / Wissenschaftliche Mitarbeiterin
+- Alter: 28
+- Typ: Fokussiert, plant Mittagspause zwischen Meetings
+- Tech-Affinität: Mittel-Hoch
+- Besonderheiten: Büro auf dem Campus, flexible Pausen, manchmal Allergien / Diät-Einschränkungen
+
+**Motivation & Ziele**
+- „Ich brauche schnell zu wissen, ob ich in die Mensa gehen soll oder etwas mitbringen muss"
+- Zwischen Meetings/Forschung schnelle Pausen-Planung
+- Will sich nicht mit Mensa-Codes auseinandersetzen müssen
+
+**Typische Nutzungsszenarien**
+- Morgens: Überblick über den Tag (z.B. „Wann hab ich Zeit für Pause?")
+- Mittags: Schneller Check auf Smartphone „Was gibt's heute? Passt das zu meiner Diät?"
+- Bei Meetings mit Studierenden: Gemeinsam Mensa-Zeit planen
+
+**Schmerzbereiche**
+- Zeitdruck: Kan von der Vorlesung direkt zur Mensa nicht (anderer Campus-Bereich)
+- Allergien wie Anja, aber auch: vegetarisch/vegan aus Gewissens-Gründen
+- Menü-Code-Dekodieren in der Warteschlange ist unpraktisch
+
+**Anforderungs-Implikationen**
+- Allergen-Filter wichtig (wie bei Anja)
+- Kategorie-Filter für Ernährungspräferenzen (vegan/vegetarisch)
+- Zuverlässige Datenqualität (Julia verlässt sich drauf)
+- Optional später: Integration mit Outlook-Kalender (Mittagspausen blocken)
+
+---
+
+## Persona 6: Peter – Der Verwaltungsmitarbeiter
+
+![Avatar Peter](assets/personas/peter.svg)
+
+**Profil**
+- Position: Verwaltungsmitarbeiter (Sekretariat, Lehrorganisation, IT-Support)
+- Alter: 32
+- Typ: Pragmatisch, nutzt viele Tools parallel
+- Tech-Affinität: Mittel
+- Besonderheiten: Nicht viel Zeit, nutzt hauptsächlich Desktop-Browser im Büro
+
+**Motivation & Ziele**
+- „Ich will schnell entscheiden: Gehe ich rein oder mache ich mir was mit?"
+- Wenig Zeit, will keine Umschweife
+- Vertraut auf zuverlässige Daten (wie Hochschul-Intranet)
+
+**Typische Nutzungsszenarien**
+- Mittags aus dem Büro raus: Quick-Check auf dem Smartphone „Was gibt's?"
+- Manchmal auch: Gast-Besuch oder Meetings über Mittagszeit planen → Mensa für Gäste checken
+
+**Schmerzbereiche**
+- Will nicht mit Codes oder Filtern kämpfen
+- Vertraut nur auf „echte" Datenquellen (daher OpenMensa-API gut!)
+- Nutzt eher Smartphone/Mobile, weniger Desktop
+
+**Anforderungs-Implikationen**
+- Mobile-First Design kritisch
+- Keine Lernkurve gewünscht (intuitive Bedienung)
+- Zuverlässige Datenquellen wichtig (transparente API-Herkunft gut)
+- Optional später: Export-Funktion (für Meetings/Gäste-Planung)
+
+---
+
 ## Persona-Übersicht (Tabellarisch)
 
-| Persona | Studium | Diät | Tech-Affinität | **Kritische Features** | **Anforderungen** |
+| Persona | Rolle | Typ | Tech-Affinität | **Kritische Features** | **Anforderungen** |
 |---|---|---|---|---|---|
-| **Marco** | BA, 4. Sem | Standard | Hoch | Mensaplan, Stundenplan | Schnell, responsive, Wochenübersicht |
-| **Anja** | MA, 2. Sem | Allergien | Mittel | Mensaplan (Allergie-Filter) | Klare Allergene, Filterung, Zuverlässigkeit |
-| **Tim** | BA (Austausch) | Standard | Hoch | Alle (Orientierung) | Intuitiv, Bilder, Kontakte, Englisch |
-| **Sarah** | BA, 3. Sem | Standard | Hoch | Alle (Accessibility) | WCAG AA, Screenreader, Keyboard Nav |
+| **Marco** | BA-Student, 4. Sem | Organisiert | Hoch | Mensaplan, Stundenplan | Schnell, responsive, Wochenübersicht |
+| **Anja** | MA-Studentin, 2. Sem | Allergikerin | Mittel | Mensaplan (Allergie-Filter) | Klare Allergene, Filterung, Zuverlässigkeit |
+| **Tim** | BA-Student (Austausch) | Neu, Orientierung | Hoch | Alle (Orientierung) | Intuitiv, Bilder, Kontakte, Englisch |
+| **Sarah** | BA-Studentin, 3. Sem | Accessibility-Fokus | Hoch | Alle (Accessibility) | WCAG AA, Screenreader, Keyboard Nav |
+| **Dr. Julia** | Postdoc / Wiss. Mitarbeiterin | Fokussiert | Mittel-Hoch | Mensaplan (Allergie/Diät) | Schnell, Filter, Zuverlässigkeit, später: Kalender-Integration |
+| **Peter** | Verwaltungsmitarbeiter | Pragmatisch | Mittel | Mensaplan | Mobile-First, intuitiv, Zuverlässigkeit, keine Lernkurve |
 
 ---
 

@@ -1,35 +1,239 @@
 # Feature: Mensaplan
 
-## User Story
+## Überblick
 
-**Als** Studierende/r  
-**möchte ich** den Mensaplan für den heutigen Tag sehen,  
-**damit ich** schnell entscheiden kann, was ich in der Mensa essen möchte.
+Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und optional nach Allergenen filtern. Dies ist die **Kernfunktion von CampusFlow**.
 
-**Akzeptanzkriterien (aus Kundensicht):**
-- Ich sehe die Speisen des heutigen Tages mit Name und Preis
-- Ich kann nach Allergenen und Zusatzstoffen filtern, ohne Codes nachschlagen zu müssen
-- Gibt es heute kein Angebot (Mensa geschlossen), erhalte ich eine klare Meldung
-- Die Funktion ist auf meinem Smartphone genauso nutzbar wie am Desktop
+**Relevante Personas:** Marco (schneller Überblick), Anja (Allergie-Filter kritisch), Tim (Bilder + Verständnis), Sarah (Barrierefreiheit)
 
-## Anforderungen
+---
 
-| # | Anforderung | Priorität |
-|---|---|---|
-| A1 | Speisen des heutigen Tages werden angezeigt (Datenquelle: OpenMensa-API, Canteen ID 6) | Muss |
-| A2 | Je Gericht werden mindestens Gerichtname und Preis angezeigt | Muss |
-| A3 | Ist ein Bild zum Gericht verfügbar, wird es angezeigt; fehlt ein Bild, wird ein Platzhalter verwendet | Soll |
-| A4 | Gerichte können nach Allergenen (EU-VO 1169/2011, 14 Hauptallergene) und Zusatzstoffen (EU-VO 1333/2008 / ZZulV) gefiltert werden | Muss |
-| A5 | Filterbezeichnungen sind für Nutzende lesbar (keine rohen Codes) | Muss |
-| A6 | Ist die Mensa an dem Tag geschlossen, wird eine entsprechende Meldung angezeigt | Muss |
-| A7 | Ist die API nicht erreichbar, wird eine Fehlermeldung angezeigt | Muss |
-| A8 | Funktion läuft auf Desktop und Mobilgerät | Muss |
+## Use Case 3.0: Tagesmenü einsehen und filtern
+
+### Primärer Akteur
+**Student** (alle Personas: Marco, Anja, Tim, Sarah)
+
+### Sekundäre Akteure
+- OpenMensa-API (Datenquelle)
+- IT-Ops (Monitoring und Fehlerbehandlung)
+
+### Vorbedingung
+- CampusFlow-App ist auf Desktop oder Mobilgerät installiert
+- Nutzer hat Internetverbindung
+- OpenMensa-API (canteen ID 6) ist erreichbar
+- Der aktuelle Tag ist ein Werktag und die Mensa hat regulär geöffnet
+
+### Hauptfluss (HF): Speisen des heutigen Tages anzeigen
+
+1. Nutzer öffnet CampusFlow-App auf der Startseite
+2. System lädt automatisch Mensaplan für **heutigen Datum** (Datenquelle: OpenMensa-API, Canteen ID 6)
+3. System erhält Speisenliste als JSON mit: Gericht-ID, Name, Kategorie, Preisen, optionalen Bild-URLs, Allergenen, Zusatzstoffen
+4. System stellt dar:
+   - **Gerichtname** (z.B. "Hähnchen-Curry mit Reis")
+   - **Kategorie-Badge** (z.B. "Fleisch", "Vegetarisch", "Vegan")
+   - **Preis** (z.B. "€3,50")
+   - **Bild** (falls vorhanden von API, sonst Standard-Platzhalter)
+5. Nutzer sieht die Speisenliste
+6. Nutzer scrollt durch Angebot (optional)
+7. → **Hauptfluss endet erfolgreich**: Nutzer kennt Speisen-Optionen für heute
+
+### Alternate Flow 1A: Mit Allergie-Filter filtern (Persona Anja, wichtig!)
+
+**Auslöser:** Nutzer tippt auf "Allergene filtern"-Button oder "Meine Allergien" in der Speisenliste
+
+4a. System zeigt Allergen-Filter-Panel mit Checkboxen für die **14 EU-Hauptallergene** (EU-VO 1169/2011):
+   - Glutenhaltiges Getreide
+   - Krebstiere
+   - Eier
+   - Fisch
+   - Erdnüsse
+   - Soja
+   - Milch/Laktose
+   - Schalenfrüchte (Nüsse)
+   - Sellerie
+   - Senf
+   - Sesam
+   - Schwefeldioxid/Sulfit
+   - Lupinen
+   - Weichtiere
+
+4a. System zeigt auch **häufige Zusatzstoffe** (vereinfachte Kategorien):
+   - Künstliche Farbstoffe
+   - Konservierungsstoffe
+   - Antioxidationsmittel
+   - Geschmacksverstärker
+
+4b. Nutzer wählt **eine oder mehrere** Allergene/Zusatzstoffe, die zu meiden sind (z.B. "Glutenhaltiges Getreide" + "Schalenfrüchte")
+
+4c. System **filtert Speisenliste**: Zeigt nur Gerichte, die KEINE der gewählten Allergene enthalten
+   - Gefilterte Speisen sind mit grünem Checkmark oder ähnlich gekennzeichnet
+   - Geblockte Speisen sind ausgegraut oder ausgeblendet
+
+4d. Nutzer sieht gefilterte Liste
+
+4e. → **Alternate Flow 1A endet erfolgreich**: Nutzer sieht nur sichere Speisen
+
+### Alternate Flow 1B: Nach Kategorien filtern (Persona Marco für schnelle Auswahl)
+
+**Auslöser:** Nutzer tippt auf "Kategorien"-Filter-Button
+
+4b. System zeigt Kategorie-Filter-Panel mit Checkboxen:
+   - Fleisch
+   - Fisch
+   - Vegetarisch
+   - Vegan
+   - Beilagen
+   - Suppen
+   - Getränke
+   - Desserts
+
+4c. Nutzer wählt eine oder mehrere Kategorien (z.B. "Vegetarisch" + "Vegan")
+
+4d. System filtert Speisenliste nach Kategorien
+
+4e. → **Alternate Flow 1B endet erfolgreich**: Nutzer sieht gezielt gewählte Speisen-Kategorien
+
+### Alternate Flow 1C: Mehrfach-Filterung (Anja + Kategorie-Wunsch)
+
+**Auslöser:** Nutzer hat sowohl Allergie- als auch Kategorie-Filter aktiv
+
+4c. System kombiniert Filter mit **AND-Logik**: Zeige Speisen, die KEINE Allergene haben UND in gewählten Kategorien sind
+
+4d. → **Alternate Flow 1C endet erfolgreich**: Nutzer sieht Schnittmenge der Filter
+
+### Exception E1: Mensa geschlossen heute
+
+**Auslöser:** API-Daten zeigen, dass keine Speisen für heute verfügbar sind (Mensa-Flag = closed)
+
+4a. System erkennt: `mensa.status = "closed"`
+
+4b. System zeigt prominente Meldung:
+   ```
+   ⚠️ Mensa heute geschlossen
+   
+   Die Mensa hat heute keine Öffnungszeiten.
+   Übermorgen geht's wieder los!
+   ```
+
+4c. System bietet optional: "Wochenpläne" oder "Nächste Öffnung anzeigen" (wenn verfügbar) — aber nur als sekundärer Link
+
+4d. → **Exception E1 endet**: Nutzer weiß, dass keine Speisen verfügbar sind
+
+### Exception E2: OpenMensa-API nicht erreichbar / Timeout
+
+**Auslöser:** System kann API-Daten nicht laden (Fehlercode 503, Timeout > 5 Sekunden, Connection Error)
+
+3a. System versucht **3x zu reconnecten** mit exponentieller Backoff (1s, 2s, 4s)
+
+3b. Nach 3. Versuch: System zeigt Fehlermeldung:
+   ```
+   ❌ Mensaplan nicht verfügbar
+   
+   Die Daten konnten gerade nicht geladen werden.
+   Bitte später versuchen oder kontaktieren Sie den IT-Support.
+   
+   [Support kontaktieren] [Neu laden]
+   ```
+
+3c. System loggt Fehler an Monitoring-System (für IT-Ops)
+
+3d. Nutzer kann manuell "[Neu laden]"-Button drücken
+
+3e. → **Exception E2 endet**: Nutzer weiß, dass technisches Problem vorliegt
+
+### Exception E3: Ungültige API-Antwort / Datenqualität
+
+**Auslöser:** API antwortet mit Status 200, aber Daten sind fehlerhaft/unvollständig (z.B. fehlende Gerichtsnamen, NaN-Preise)
+
+3a. System validiert API-Daten:
+   - Gerichtname: Pflicht (nicht null/leer)
+   - Preis: Muss Zahl sein
+   - Allergene: Darf nur bekannte Codes sein
+
+3b. Datensätze, die Validierung nicht bestehen, werden **stillschweigend gefiltert** (nicht angezeigt)
+
+3c. System zeigt ein Info-Banner, wenn Daten bereinigt wurden:
+   ```
+   ℹ️ Einige Speisen konnten nicht angezeigt werden 
+      (unvollständige Daten)
+   ```
+
+3d. → **Exception E3 endet**: Nutzer sieht nur valide Daten
+
+### Exception E4: Barrierefreiheit-Spezial (Persona Sarah)
+
+**Auslöser:** Nutzer nutzt Screenreader oder Keyboard-Navigation
+
+4a. System stellt sicher:
+   - **Alle Speisen sind in semantischer HTML-Liste** (nicht nur divs)
+   - **Alt-Texte für Bilder** (z.B. "Hähnchen-Curry mit Reis, mit Ei und Milch")
+   - **Allergen-Filter ist via Tab-Navigation erreichbar** und mit Screenreader bedienbar
+   - **Kontraste** entsprechen WCAG 2.1 AA (Minimum 4.5:1 für Text)
+   - **Fokus-Indikatoren** sind sichtbar beim Keyboard-Navigieren
+
+4b. → **Exception E4 endet**: Sarah kann App barrierefrei nutzen
+
+---
+
+### Postcondition (Erfolg)
+
+Nach Hauptfluss oder Alternate Flows:
+- ✅ Nutzer sieht **aktuelle Speisenliste** für heute
+- ✅ Nutzer hat optional gefiltert (nach Allergenen und/oder Kategorien)
+- ✅ Alle sichtbaren Speisen haben mindestens: Name, Kategorie, Preis, (optional) Bild
+- ✅ Allergen-Informationen sind klar und lesbar (keine Codes)
+- ✅ UI ist responsive und nutzbar auf Desktop und Smartphone
+- ✅ App ist barrierefrei (WCAG 2.1 AA)
+
+### Postcondition (Fehler)
+
+Nach Exception:
+- ✅ Nutzer sieht klare Fehlermeldung
+- ✅ Nutzer kann reagieren: neu laden, Support kontaktieren, oder später versuchen
+- ✅ Fehler ist an Monitoring geloggt für IT-Ops-Analyse
+
+---
+
+## Anforderungen (aus Use Case abgeleitet)
+
+| # | Anforderung | Aus UC-Fluss | Priorität | Acceptance |
+|---|---|---|---|---|
+| **A1** | Speisen des heutigen Tages werden angezeigt (OpenMensa-API, Canteen ID 6) | HF, Step 2-3 | **Muss** | API antwortet, Daten sind in App sichtbar |
+| **A2** | Je Gericht: Mindestens Gerichtname und Preis | HF, Step 4 | **Muss** | Alle Gerichte zeigen Name+Preis |
+| **A3** | Bild wird angezeigt, falls verfügbar; sonst Platzhalter | HF, Step 4 | **Soll** | Bild/Platzhalter sichtbar |
+| **A4** | 14 EU-Hauptallergene können gefiltert werden | AF 1A, Step 4a | **Muss** | Filter zeigt alle 14 Allergene |
+| **A5** | Allergen-Bezeichnungen sind lesbar (keine Codes) | AF 1A, Step 4a | **Muss** | z.B. "Glutenhaltiges Getreide", nicht "EX1" |
+| **A6** | Zusatzstoffe können gefiltert werden | AF 1A, Step 4a | **Soll** | Filter zeigt Zusatzstoffe |
+| **A7** | Mensa-Geschlossenheit wird angezeigt | Exception E1 | **Muss** | Klare Meldung bei geschlossener Mensa |
+| **A8** | API-Fehler werden benutzerfreundlich angezeigt | Exception E2 | **Muss** | Fehlermeldung + Retry-Option |
+| **A9** | Datenvalidierung: Fehlerhafte Einträge werden gefiltert | Exception E3 | **Soll** | Nur valide Daten angezeigt |
+| **A10** | Responsive Design: Funktioniert auf Desktop & Mobilgerät | HF + AFs | **Muss** | Testet auf iPhone, iPad, Desktop |
+| **A11** | Barrierefreiheit WCAG 2.1 AA | Exception E4 | **Muss** | Screenreader-Test, Kontrast-Check, Keyboard-Nav |
+| **A12** | Filterungen können kombiniert werden (Allergie + Kategorie) | AF 1C | **Soll** | AND-Logik funktioniert |
+| **A13** | Filter können zurückgesetzt werden | (impliziert) | **Soll** | "Clear filters"-Button oder ähnlich |
 
 ## Nicht enthalten
 
-- Wochenvorschau
-- Gespeicherte Filtereinstellungen
-- Anzeige von Allergenen / Zusatzstoffen direkt beim Gericht (nur Filter)
+- ❌ Wochenvorschau (Speisen für Montag-Freitag) — aktuell nur heute
+- ❌ Gespeicherte Allergie-Profile (später möglich, aktuell zu jeder Session neu filtern)
+- ❌ Bewertungen oder Kommentare zu Speisen
+- ❌ Bestellfunktion oder Zahlungsintegration
+- ❌ Push-Benachrichtigungen für neue Menüs
+
+---
+
+## Story Map (Optional für Sprint-Planung)
+
+Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories aufgebrochen werden:
+
+| Story | Beschreibung | Abhängig von | Personas |
+|---|---|---|---|
+| **US 1.1** | Heute-Speisen von OpenMensa-API laden und anzeigen | – | Alle |
+| **US 1.2** | Allergen-Filter UI + Logik implementieren | US 1.1 | Anja (kritisch) |
+| **US 1.3** | Kategorien-Filter UI + Logik implementieren | US 1.1 | Marco |
+| **US 1.4** | Fehlerbehandlung (API-Timeout, Mensa geschlossen) | US 1.1 | Alle |
+| **US 1.5** | Barrierefreiheit (Screenreader, Kontraste, Keyboard) | US 1.1-1.4 | Sarah |
+| **US 1.6** | Responsive Design & Mobilgerät-Testing | US 1.1-1.5 | Alle |
 
 ## Umsetzung
 
@@ -39,17 +243,31 @@
 
 ## Abnahme
 
-| Anforderung | Erfüllt | Bemerkung |
-|---|---|---|
-| A1 | ☐ | |
-| A2 | ☐ | |
-| A3 | ☐ | |
-| A4 | ☐ | |
-| A5 | ☐ | |
-| A6 | ☐ | |
-| A7 | ☐ | |
-| A8 | ☐ | |
+| Anforderung | Persona(s) | Erfüllt | Bemerkung |
+|---|---|---|---|
+| A1 | Alle | ☐ | OpenMensa-API loaded, Daten sichtbar |
+| A2 | Alle | ☐ | Name + Preis angezeigt |
+| A3 | Alle | ☐ | Bilder/Platzhalter für alle Gerichte |
+| A4 | Anja | ☐ | 14 Allergene filterbar |
+| A5 | Anja | ☐ | Allergen-Namen lesbar, keine Codes |
+| A6 | Alle | ☐ | Mensa-Geschlossen-Meldung funktioniert |
+| A7 | Alle | ☐ | API-Fehler werden angezeigt |
+| A8 | Alle | ☐ | Desktop + Mobile funktionieren |
+| A9 | Alle | ☐ | Validierung: Fehlerhafte Daten gefiltert |
+| A10 | Alle | ☐ | Responsive Design geprüft |
+| A11 | Sarah | ☐ | WCAG 2.1 AA erfüllt, Screenreader-Test |
+| A12 | Marco, Anja | ☐ | Allergie + Kategorie-Filter kombinierbar |
+| A13 | Alle | ☐ | Filter zurücksetzen funktioniert |
 
 **Abgenommen von:** *(Name)*  
 **Datum:** *(Datum)*  
 **Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+
+---
+
+## Personas-Überblick für dieses Feature
+
+- **Marco**: Braucht schnelle Übersicht ohne Scroll-Überlastung
+- **Anja**: Allergie-Filter ist **KRITISCH** — muss prominent + fehlerfrei sein
+- **Tim**: Profitiert von Bildern + intuitiver UI (Sprachbarriere)
+- **Sarah**: Muss barrierefrei (Screenreader, Kontrast, Keyboard) nutzbar sein

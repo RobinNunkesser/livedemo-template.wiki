@@ -10,8 +10,11 @@ CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleich
 
 ## Aktueller Stand
 
-- Scope, Backlog und Architekturentscheidungen sind festgelegt.
-- Nächster Schritt: Verbleibende Features spezifizieren (Stundenplan, Übungsaufgaben, Dozentenliste), dann Iterationsplanung.
+- ✅ Scope und Projektvision sind festgelegt
+- ✅ **Personas definiert** → [Personas](Personas.md) (Marco, Anja, Tim, Sarah)
+- 🔄 **Anforderungsmodellierung**: Wechsel zu Use Cases 3.0 + Personas (Enterprise Best Practice)
+- 🔄 Feature "Mensaplan" als Use Case 3.0 dokumentiert (Beispiel)
+- 🔲 Nächster Schritt: Verbleibende Features (Stundenplan, Übungsaufgaben, Dozentenliste) als Use Cases 3.0 ausarbeiten, dann Iterationsplanung
 
 ## Meilensteine
 
@@ -30,12 +33,44 @@ Diese Seiten sind für Kunden und externe Beteiligte bestimmt:
 
 - [Projektvision](Projektvision.md)
 - [Stakeholderanalyse](Stakeholderanalyse.md)
+- [Personas](Personas.md) — Nutzertypen und deren Bedarf
 - [Scope](Scope.md)
-- [Backlog](Backlog.md)
-- [Feature: Mensaplan](Feature-Mensaplan)
+- [Backlog](Backlog.md) — Features mit Use Cases 3.0
+- [Feature: Mensaplan](Feature-Mensaplan.md) — Use Case 3.0 Beispiel
 - [Glossar](Glossar.md)
 
-## Teaminterne Dokumente
+---
+
+## Anforderungsmodellierung (Enterprise-Ansatz)
+
+**Neues Vorgehen: Personas + Use Cases 3.0**
+
+Statt nur User Stories modellieren wir nun mit **Personas** und **Use Cases 3.0**. Das ist Standard in großen Organisationen und gibt euch realistisches Learning aus echten Enterprise-Projekten:
+
+### 1. **Personas** (wer nutzt das System?)
+Siehe [Personas](Personas.md): Marco (Studienplaner), Anja (Allergikerin, ⭐), Tim (Austauschstudent), Sarah (Barrierefreiheit)
+
+### 2. **Use Cases 3.0** (was kann der Nutzer tun?)
+Siehe [Feature: Mensaplan](Feature-Mensaplan.md) als Beispiel:
+- **Hauptfluss**: Speisen anzeigen
+- **Alternate Flows**: Allergie-Filter, Kategorie-Filter, Kombinationen
+- **Exceptions**: Mensa zu, API down, Datenvalidierung
+- **Postconditions**: Was ist erfolgreich / was ist Fehler?
+
+### 3. **Story Maps** (optional, für Sprint-Planung)
+Wenn ein Use Case zu groß für einen Sprint ist → in kleinere User Stories aufbrechen (siehe Mensaplan: US 1.1–1.6)
+
+### Vorteile für euer Projekt:
+- ✅ Realistisches Vorgehen für große Organisationen
+- ✅ Explizite Fehlerbehandlung (Exceptions)
+- ✅ Persona-Mapping hilft: "Wer braucht diese Anforderung wirklich?"
+- ✅ Leicht skalierbar: mehr Use Cases, mehr Personas
+- ✅ Struktur ist audit-freundlich: klar dokumentiert, nachverfolgbar
+
+### Hinweis:
+Wir verzichten bewusst auf **Traceability Matrix** (A1 → UC1.0 → Code) — das wäre Extra-Overhead. Aber die Anforderungs-Struktur selbst ist Enterprise-ready.
+
+---
 
 Diese Seiten sind für das Entwicklungsteam bestimmt und werden nicht aktiv mit Kunden besprochen:
 

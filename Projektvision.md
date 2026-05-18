@@ -2,7 +2,7 @@
 
 ## Projekt in einem Satz
 
-CampusFlow unterstützt Studierende, Dozierende und Hochschulmitarbeitende dabei, zentrale Campus-Informationen und Studienorganisation schneller und übersichtlicher in einer einzigen Anwendung zu erledigen.
+CampusFlow unterstützt primär Studierende dabei, zentrale Campus-Informationen und Studienorganisation schneller und übersichtlicher in einer einzigen Anwendung zu erledigen; Beschäftigte werden im MVP über das Mensaplan-Feature mit adressiert.
 
 ## Ausgangssituation
 
@@ -13,7 +13,8 @@ CampusFlow unterstützt Studierende, Dozierende und Hochschulmitarbeitende dabei
 ## Zielgruppe
 
 - Primäre Zielgruppe: Studierende
-- Sekundäre Zielgruppe: Dozierende und Mitarbeitende an Hochschulen
+- Sekundäre Zielgruppe im MVP: Beschäftigte an Hochschulen (nur für Mensaplan)
+- Dozierende: Relevanz vor allem in späteren Iterationen
 
 ## Nutzenversprechen
 

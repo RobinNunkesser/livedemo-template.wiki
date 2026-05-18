@@ -2,7 +2,7 @@
 
 ## Hintergrund
 
-Diese Personas repräsentieren die typischen Studierenden-Typen an der Hochschule. Sie dienen als Bezugsrahmen für alle Feature-Anforderungen und Designentscheidungen. Jedes Feature wird gegen diese Personas validiert.
+Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzend Beschäftigte an der Hochschule. Sie dienen als Bezugsrahmen für Feature-Anforderungen und Designentscheidungen. Im MVP liegt der Fokus auf Studierenden; Beschäftigten-Personas sind vorrangig für den Mensaplan relevant.
 
 ---
 

@@ -10,18 +10,18 @@ Das Team hält hier fest, wie es zusammenarbeitet. Kein Prozesshandbuch – nur 
 
 ## Versionskontrolle
 
-| Punkt | Vereinbarung |
-|---|---|
+| Punkt | Vereinbarung | Begründung |
+|---|---|---|
 | Repository | GitHub | Weit verbreitet, gute Flutter-Integration, kostenlos für Teams |
 | Branching | Direkt auf main | Kleines Team, kein paralleler Feature-Entwicklungsaufwand |
-| Merge / Review | Kein formaler Review-Prozess | Direktes Pushen auf main; Team kommuniziert Änderungen im Hauptkanal |
+| Merge / Review | Leichter Pflicht-Check vor Push | Direktes Pushen auf main bleibt erlaubt; vor jedem Push gilt eine verbindliche Qualitäts-Checkliste |
 
 ---
 
 ## Aufgabenverteilung
 
-| Punkt | Vereinbarung |
-|---|---|
+| Punkt | Vereinbarung | Begründung |
+|---|---|---|
 | Wo werden Aufgaben verwaltet? | GitHub Issues | Direkt am Repository, kein zusätzliches Tool nötig |
 | Wie werden Aufgaben zugeteilt? | Pull-Prinzip – freiwillig | Teammitglieder ziehen sich selbst Issues; keine feste Zuteilung |
 
@@ -29,8 +29,8 @@ Das Team hält hier fest, wie es zusammenarbeitet. Kein Prozesshandbuch – nur 
 
 ## Kommunikation
 
-| Punkt | Vereinbarung |
-|---|---|
+| Punkt | Vereinbarung | Begründung |
+|---|---|---|
 | Hauptkanal | *(offen – Teamräume vorhanden)* | |
 | Regelmäßige Treffen | *(offen – nach Bedarf)* | |
 
@@ -51,13 +51,22 @@ Eine Funktion gilt als fertig, wenn:
 - Keine bekannten Fehler vorhanden sind
 - Unit Tests für die wesentliche Logik vorhanden und grün sind
 
+## Pflicht-Check vor Push auf main
+
+Vor jedem Push auf `main` bestätigt die bearbeitende Person kurz:
+
+- Akzeptanzkriterium des Issues ist erfüllt
+- Relevante Tests laufen lokal grün
+- Kein offener kritischer Fehler im geänderten Umfang
+- Betroffene Wiki-Seite ist aktualisiert (Anforderung/Abnahme/Status)
+
 ---
 
 ## Abnahmeprozess
 
 Jedes Feature durchläuft eine formale Abnahme durch den Kunden / die Dozierenden:
 
-1. **Anforderung im Wiki** – Jedes Feature hat eine Wiki-Seite unter `Features/` mit User Story, Anforderungen und Abnahmetabelle
+1. **Anforderung im Wiki** – Jedes Feature hat eine Wiki-Seite im Wiki-Hauptverzeichnis mit User Story, Anforderungen und Abnahmetabelle
 2. **Umsetzung** – Das GitHub Issue enthält nur den Wiki-Link und die technische Akzeptanzkriterien-Checkliste für den Agenten / das Entwicklungsteam; kein inhaltlicher Doppeleintrag
 3. **Abnahme** – Nach Fertigstellung füllt der Kunde / die Dozierenden die Abnahmetabelle in der Wiki-Seite aus und bestätigt mit Name und Datum
 4. **Abgeschlossen** – Das GitHub Issue wird geschlossen; der Backlog-Status wird auf ✅ gesetzt

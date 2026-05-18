@@ -15,13 +15,14 @@ CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleich
 - 🔄 **Anforderungsmodellierung**: Wechsel zu Use Cases 3.0 + Personas (Enterprise Best Practice)
 - 🔄 Feature "Mensaplan" als Use Case 3.0 dokumentiert (Beispiel)
 - 🔲 Nächster Schritt: Verbleibende Features (Stundenplan, Übungsaufgaben, Dozentenliste) als Use Cases 3.0 ausarbeiten, dann Iterationsplanung
+- ℹ️ Zielgruppenfokus im MVP: Primär Studierende; sekundär Beschäftigte nur für das Feature Mensaplan
 
 ## Meilensteine
 
 | Meilenstein | Abgeschlossen, wenn ... | Status | Kundenabnahme |
 |---|---|---|---|
 | M1 – Orientierung | Projektvision, Zielgruppe und grobe Ausrichtung sind gemeinsam verstanden und bestätigt. | ✅ Abgeschlossen | ✅ |
-| M2 – Klarheit | Scope und alle Feature-Anforderungen sind vollständig beschrieben und vom Kunden freigegeben. | 🔄 In Arbeit | ☐ |
+| M2 – Klarheit | Scope ist festgelegt; Mensaplan ist vollständig beschrieben; verbleibende Feature-Anforderungen werden aktuell ausgearbeitet und anschließend vom Kunden freigegeben. | 🔄 In Arbeit | ☐ |
 | M3 – Lauffähiges Ergebnis | Alle Funktionen laufen stabil auf Desktop und Mobilgerät; Abnahme je Feature erfolgt durch den Kunden. | 🔲 Offen | ☐ |
 | M4 – Abgabe | Ergebnis ist dokumentiert, abgabefertig und vom Kunden abgenommen. | 🔲 Offen | ☐ |
 

@@ -4,6 +4,10 @@
 
 Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und optional nach Allergenen filtern. Dies ist die **Kernfunktion von CampusFlow**.
 
+**Dokumentgrenze (fachlich):**
+- Diese Seite beschreibt fachliche Anforderungen, Use Case und Abnahme.
+- Technische Umsetzungsdetails sind im separaten Dokument [Tech-Design: Mensaplan](TechDesign-Mensaplan.md) festgehalten.
+
 **Relevante Personas:** 
 - **Marco** (schneller Überblick)
 - **Anja** (Allergie-Filter kritisch ⭐)
@@ -145,16 +149,16 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 
 **Auslöser:** System kann API-Daten nicht laden (Fehlercode 503, Timeout > 5 Sekunden, Connection Error)
 
-3a. System versucht **3x zu reconnecten** mit exponentieller Backoff (1s, 2s, 4s)
+3a. System versucht, die Daten erneut zu laden
 
-3b. Nach 3. Versuch: System zeigt Fehlermeldung:
+3b. Wenn das erneute Laden fehlschlägt, zeigt das System eine Fehlermeldung:
    ```
    ❌ Mensaplan nicht verfügbar
    
    Die Daten konnten gerade nicht geladen werden.
-   Bitte später versuchen oder kontaktieren Sie den IT-Support.
+   Bitte später versuchen.
    
-   [Support kontaktieren] [Neu laden]
+   [Neu laden]
    ```
 
 3c. System loggt Fehler intern für Debugging/Analyse durch das Projektteam
@@ -187,7 +191,7 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 **Auslöser:** Nutzer nutzt Screenreader oder Keyboard-Navigation
 
 4a. System stellt sicher:
-   - **Alle Speisen sind in semantischer HTML-Liste** (nicht nur divs)
+   - **Alle Speisen sind semantisch korrekt strukturiert**
    - **Alt-Texte für Bilder** (z.B. "Hähnchen-Curry mit Reis, mit Ei und Milch")
    - **Allergen-Filter ist via Tab-Navigation erreichbar** und mit Screenreader bedienbar
    - **Kontraste** entsprechen WCAG 2.1 AA (Minimum 4.5:1 für Text)
@@ -212,7 +216,7 @@ Nach Hauptfluss oder Alternate Flows:
 
 Nach Exception:
 - ✅ Nutzer sieht klare Fehlermeldung
-- ✅ Nutzer kann reagieren: neu laden, Support kontaktieren, oder später versuchen
+- ✅ Nutzer kann reagieren: neu laden oder später versuchen
 - ✅ Fehler ist intern fuer das Projektteam geloggt
 
 ---
@@ -276,11 +280,11 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 | A3 | Alle | ☐ | Bilder/Platzhalter für alle Gerichte |
 | A4 | Anja, Dr. Julia | ☐ | 14 Allergene filterbar |
 | A5 | Anja, Dr. Julia | ☐ | Allergen-Namen lesbar, keine Codes |
-| A6 | Alle | ☐ | Mensa-Geschlossen-Meldung funktioniert |
-| A7 | Alle | ☐ | API-Fehler werden angezeigt |
-| A8 | Alle | ☐ | Desktop + Mobile funktionieren (Peter: Mobile-First!) |
+| A6 | Alle | ☐ | Zusatzstoffe filterbar |
+| A7 | Alle | ☐ | Mensa-Geschlossen-Meldung funktioniert |
+| A8 | Alle | ☐ | API-Fehler werden angezeigt |
 | A9 | Alle | ☐ | Validierung: Fehlerhafte Daten gefiltert |
-| A10 | Alle | ☐ | Responsive Design geprüft (mobil prioritär) |
+| A10 | Alle | ☐ | Desktop + Mobile funktionieren (Peter: Mobile-First) |
 | A11 | Sarah | ☐ | WCAG 2.1 AA erfüllt, Screenreader-Test |
 | A12 | Marco, Anja, Dr. Julia | ☐ | Allergie + Kategorie-Filter kombinierbar |
 | A13 | Alle | ☐ | Filter zurücksetzen funktioniert |

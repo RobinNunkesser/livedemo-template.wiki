@@ -8,7 +8,7 @@ Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzen
 
 ## Persona 1: Marco – Der Studienplaner
 
-![Avatar Marco](assets/personas/marco.svg)
+![Avatar Marco](assets/personas/Gemini_Generated_Image_2ibzjl2ibzjl2ibz.png)
 
 **Profil**
 - Studienphase: Bachelor, 4. Semester
@@ -40,7 +40,7 @@ Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzen
 
 ## Persona 2: Anja – Die Allergikerin
 
-![Avatar Anja](assets/personas/anja.svg)
+![Avatar Anja](assets/personas/Gemini_Generated_Image_4tx3jj4tx3jj4tx3.png)
 
 **Profil**
 - Studienphase: Master, 2. Semester
@@ -74,7 +74,7 @@ Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzen
 
 ## Persona 3: Tim – Der Austauschstudent
 
-![Avatar Tim](assets/personas/tim.svg)
+![Avatar Tim](assets/personas/Gemini_Generated_Image_6r9dmd6r9dmd6r9d.png)
 
 **Profil**
 - Studienphase: Bachelor, Gaststudent für 1 Semester
@@ -108,7 +108,7 @@ Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzen
 
 ## Persona 4: Sarah – Die Effiziente mit Accessibility-Fokus
 
-![Avatar Sarah](assets/personas/sarah.svg)
+![Avatar Sarah](assets/personas/Gemini_Generated_Image_1lbxu01lbxu01lbx.png)
 
 **Profil**
 - Studienphase: Bachelor, 3. Semester
@@ -142,7 +142,7 @@ Diese Personas repräsentieren primär typische Studierenden-Typen und ergänzen
 
 ## Persona 5: Dr. Julia – Die Wissenschaftliche Mitarbeiterin
 
-![Avatar Dr. Julia](assets/personas/dr-julia.svg)
+![Avatar Dr. Julia](assets/personas/Gemini_Generated_Image_bjsp60bjsp60bjsp.png)
 
 **Profil**
 - Position: Postdoc / Wissenschaftliche Mitarbeiterin

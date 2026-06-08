@@ -7,7 +7,7 @@
   - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
   - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
   - Ziel: Klare Trennung von Präsentation (Widgets), Steuerung (Provider/StateNotifier) und Daten (Model)
-- **Datenhaltung (Phase 1):** CSV- oder JSON-Datei lokal gebündelt mit der App
+- **Datenhaltung (Phase 1):** Manuelle Liste im Quellcode oder JSON-Datei, lokal gebündelt mit der App
 - **Datenhaltung (Phase 2, später):** Remote-Quelle mit lokalem Fallback möglich
 - **Datenmodell:** Einträge enthalten:
   - Kursname, Zeit, Wochentag, Raum, Dozent (Pflichtfelder)
@@ -27,15 +27,6 @@
 - Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus und Fallback-Logik
 
 ---
-
-**Beispiel für CSV:**
-
-```
-Kursname,Wochentag,Uhrzeit,Raum,Dozent,Rhythmus,Wochen
-Mathe 1,Montag,08:00-09:30,Raum 101,Dr. Müller,wöchentlich,
-Programmieren,Dienstag,10:00-11:30,Raum 202,Prof. Schmidt,14-täglich,gKW
-Englisch,Mittwoch,14:00-15:30,Raum 303,Prof. Jones,14-täglich,uKW
-```
 
 **Beispiel für JSON:**
 

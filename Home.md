@@ -76,4 +76,8 @@ Wir verzichten bewusst auf **Traceability Matrix** (A1 → UC1.0 → Code) — d
 Diese Seiten sind für das Entwicklungsteam bestimmt und werden nicht aktiv mit Kunden besprochen:
 
 - [Architekturentscheidungen](Architekturentscheidungen.md)
+- [Architektur-C4-Sichten](Architektur-C4-Sichten.md)
+- [ADR-001: Plattform Flutter](ADR-001-Plattform-Flutter.md)
+- [ADR-002: Datenquellenstrategie MVP](ADR-002-Datenquellenstrategie-MVP.md)
+- [ADR-003: Uebungsaufgaben SQLite CRUD](ADR-003-Uebungsaufgaben-SQLite-CRUD.md)
 - [Way of Working](WayOfWorking.md)

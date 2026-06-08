@@ -1,0 +1,72 @@
+# TechDesign-Dozentenliste
+
+## Technische Leitlinien
+
+- **Plattform:** Flutter (Cross-Plattform, mobile first)
+- **Architektur:**
+  - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
+  - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
+  - Ziel: Klare Trennung von Präsentation (Widgets), Steuerung (Provider/StateNotifier) und Daten (Model)
+- **Datenhaltung (Phase 1):** Dozentenliste wird lokal gebündelt mit der App (manuelle Liste im Quellcode oder JSON)
+- **Datenhaltung (Phase 2, später):** Remote-Quelle (LDAP, Hochschul-API) mit lokalem Fallback möglich
+- **Datenmodell:** Einträge enthalten:
+  - Name, Titel (Prof./Dr./Assistant), Fachbereich, E-Mail
+  - Optional: Bürostandort, Sprechstunden, Telefon, Fachgebiete, zugeordnete Kurse
+- **Datenzugriff:**
+  - Beim App-Start wird die Datei aus dem App-Bundle gelesen und in ein internes Modell überführt
+  - Live-Suche und Filterung erfolgt in-Memory
+  - Später: Remote-Quelle mit Download und lokalem Caching möglich
+- **Validierung:** Struktur und Pflichtfelder (Name, E-Mail) werden bei Import geprüft
+- **Suche & Filterung:**
+  - Suche: Case-insensitive, nach Name (Vor- und Nachname)
+  - Filter: Nach Fachbereich oder zugeordneten Kursen
+
+## Offene Punkte
+
+- LDAP-Integration für Phase 2 planen
+- Bildmaterial für Dozenten (optional Profile Pictures)
+- Sprechstunden-Datenverwaltung (statisch oder dynamisch abrufbar?)
+- Adressdaten und Kartenverlinkung (Google Maps API?)
+- Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
+- Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus
+
+---
+
+## Datenmodell-Beispiel
+
+**JSON-Format:**
+
+```json
+[
+  {
+    "id": "prof_schmidt_001",
+    "name": "Prof. Dr. Schmidt",
+    "titel": "Prof.",
+    "grad": "Dr.",
+    "fachbereich": "Informatik",
+    "email": "schmidt@uni.de",
+    "telefon": "+49 123 456789",
+    "buero": "Raum 201, Geb. A",
+    "sprechstunden": "Mo 10-12, Mi 14-16",
+    "kurse": ["Programmieren 1", "Algorithms"],
+    "fachgebiete": ["Softwareentwicklung", "Algorithmen"]
+  },
+  {
+    "id": "dr_mueller_001",
+    "name": "Dr. Müller",
+    "titel": "Dr.",
+    "grad": null,
+    "fachbereich": "Mathematik",
+    "email": "mueller@uni.de",
+    "telefon": "+49 123 987654",
+    "buero": "Raum 305, Geb. B",
+    "sprechstunden": "Di 09-11, Do 13-15",
+    "kurse": ["Mathe 1", "Mathe 2"],
+    "fachgebiete": ["Analysis", "Lineare Algebra"]
+  }
+]
+```
+
+---
+
+*Letzte Aktualisierung: 19.05.2026*

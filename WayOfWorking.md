@@ -50,6 +50,9 @@ Eine Funktion gilt als fertig, wenn:
 - Sie auf Desktop und Mobilgerät läuft
 - Keine bekannten Fehler vorhanden sind
 - Unit Tests für die wesentliche Logik vorhanden und grün sind
+- UI/Provider keine direkten Infrastrukturzugriffe enthalten (kein direkter HTTP/SQLite/Dateizugriff)
+- Datenzugriff über Repository-Interfaces und Adapter erfolgt
+- Business-Regeln in Use-Case-/Domain-Klassen liegen und nicht in Widgets
 
 ## Pflicht-Check vor Push auf main
 
@@ -59,6 +62,8 @@ Vor jedem Push auf `main` bestätigt die bearbeitende Person kurz:
 - Relevante Tests laufen lokal grün
 - Kein offener kritischer Fehler im geänderten Umfang
 - Betroffene Wiki-Seite ist aktualisiert (Anforderung/Abnahme/Status)
+- Architekturregeln eingehalten: nur `UI -> Application -> Data`, keine Layer-Verletzung
+- Neue externe Abhängigkeiten wurden als Port + Adapter + Tests integriert
 
 ---
 

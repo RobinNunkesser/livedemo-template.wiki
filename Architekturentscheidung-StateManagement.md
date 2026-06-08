@@ -22,5 +22,18 @@ Wir verwenden Riverpod als zentrales State-Management-Framework für alle Featur
 - Bestehende Implementierungen werden bei Bedarf migriert.
 - Dokumentation und Beispiele im Projekt orientieren sich an Riverpod.
 
+## Verbindliche Nutzungsregeln
+
+- Provider/StateNotifier orchestrieren nur und enthalten keine direkte Infrastruktur-Logik.
+- Provider greifen nicht direkt auf HTTP, SQLite oder Dateisystem zu; sie verwenden Use Cases und Repository-Interfaces.
+- Business-Regeln werden in Flutter-unabhaengigen Use-Case-Klassen gehalten.
+- Jeder Provider wird mit Mock/Fake-Abhaengigkeiten testbar gehalten.
+
+## Verifikation
+
+- Unit-Tests fuer Use Cases (ohne Flutter und ohne echte externe Systeme).
+- Provider-Tests fuer Loading/Success/Error-Pfade mit Mock/Fake-Repositories.
+- Widget-Tests, in denen Abhaengigkeiten injiziert und externe Aufrufe ersetzt werden.
+
 ---
 *Entscheidung vom 18.05.2026*

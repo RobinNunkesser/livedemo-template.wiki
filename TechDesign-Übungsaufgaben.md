@@ -1,0 +1,66 @@
+# TechDesign-Übungsaufgaben
+
+## Technische Leitlinien
+
+- **Plattform:** Flutter (Cross-Plattform, mobile first)
+- **Architektur:**
+  - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
+  - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
+  - Ziel: Klare Trennung von Präsentation (Widgets), Steuerung (Provider/StateNotifier) und Daten (Model)
+- **Datenhaltung (Phase 1):** Aufgaben werden nutzerverwaltet lokal persistent in SQLite gespeichert
+- **Datenhaltung (Phase 2, später):** Remote-Quelle (LMS-API, Hochschulsystem) mit lokalem Fallback möglich
+- **Datenmodell:** Einträge enthalten:
+  - Aufgabentitel, Beschreibung, Deadline, Status, Kurs, Priorität
+  - Optional: Anhänge, Links, Zugeordneter Benutzer
+- **Datenzugriff:**
+  - Nutzer legt Aufgaben in der App an; Änderungen werden direkt lokal persistent gespeichert (Create/Update/Delete)
+  - Beim App-Start werden Aufgaben aus lokalem Speicher geladen und in ein internes Modell überführt
+  - Später: Remote-Quelle mit Download und lokalem Caching möglich
+- **Validierung:** Pflichtfelder und Deadlines werden bei Eingabe/Bearbeitung geprüft
+- **Sortierung & Filterung:** 
+  - Standard: Nach Deadline aufsteigend
+  - Optional: Nach Kurs, Priorität, Status
+
+## Offene Punkte
+
+- SQLite-Schema und Migrationsstrategie festlegen
+- Fehlerbehandlung bei fehlenden oder ungültigen Daten
+- Benachrichtigungen (Local Notifications) für bevorstehende Deadlines
+- Migration zu Remote-Quelle (Phase 2): LMS-API-Integration und Synchronisationsmechanismus
+- Synchronisation mit Hochschulsystemen (iCal-Export, Webhook?)
+- Duplikatvermeidung bei mehrfachem Sync
+
+---
+
+## Datenmodell-Beispiel
+
+**Lokal (persistente Nutzerdaten):**
+
+```json
+{
+  "id": "task_001",
+  "titel": "Hausaufgabe Mathe: Kapitel 3",
+  "beschreibung": "Lösen Sie die Aufgaben 1-10 auf Seite 45",
+  "kurs": "Mathe 1",
+  "deadline": "2026-05-24T23:59:59Z",
+  "priorität": "hoch",
+  "status": "offen",
+  "erstellt": "2026-05-19T10:00:00Z",
+  "aktualisiert": "2026-05-19T10:00:00Z",
+  "bearbeiter": null,
+  "anhänge": []
+}
+```
+
+**Sortierung im UI:**
+
+```
+1. Deadline: 2026-05-20 (überfällig) - rot
+2. Deadline: 2026-05-22 (heute/morgen) - orange
+3. Deadline: 2026-05-24 (nächste Woche) - grün
+4. Deadline: 2026-06-01 (später) - neutral
+```
+
+---
+
+*Letzte Aktualisierung: 19.05.2026*

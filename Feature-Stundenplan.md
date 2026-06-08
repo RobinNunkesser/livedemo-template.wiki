@@ -21,7 +21,7 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 **Nutzer** (Personas: Marco, Tim, Sarah)
 
 ### Sekundäre Akteure
-- (später: Datenquelle, z. B. CSV, API, manuelle Eingabe)
+- Lokale Datenquelle (manuelle Liste im Quellcode oder JSON-Datei)
 
 ### Vorbedingung
 - CampusFlow-App ist installiert
@@ -98,6 +98,5 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 ---
 
 ## Offene Punkte
-- Datenquelle (API, CSV, manuell?)
 - Synchronisation mit Hochschulsystemen?
 - Technische Umsetzung siehe Tech-Design

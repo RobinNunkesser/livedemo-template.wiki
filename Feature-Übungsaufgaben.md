@@ -137,6 +137,14 @@ Nutzer können ihre Übungsaufgaben und Hausarbeiten zentral verwalten, Deadline
 
 ---
 
+## Nicht enthalten
+
+- ❌ Synchronisation mit Hochschulsystemen (MVP ohne externe Kopplung)
+- ❌ Push-Benachrichtigungen für Deadlines
+- ❌ Team-/Gruppenaufgaben mit Kollaboration
+
+---
+
 ## Personas-Überblick für dieses Feature
 - **Marco**: Plant Woche, ordnet Aufgaben nach Deadline, nutzt Filterung
 - **Anja**: Strukturiert, zuverlässig, nutzt To-Do-Listen und Prioritäten
@@ -152,4 +160,4 @@ Nutzer können ihre Übungsaufgaben und Hausarbeiten zentral verwalten, Deadline
 
 ---
 
-*Letzte Aktualisierung: 19.05.2026*
+*Letzte Aktualisierung: 2026-06-14*

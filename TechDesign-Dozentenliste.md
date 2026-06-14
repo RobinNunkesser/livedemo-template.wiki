@@ -1,8 +1,20 @@
-# TechDesign-Dozentenliste
+# Tech-Design: Dozentenliste
+
+> **Teaminternes Dokument** - technische Umsetzungsdetails zum Feature Dozentenliste.
+
+## Zweck
+
+Dieses Dokument ergänzt die fachliche Seite [Feature: Dozentenliste](Feature-Dozentenliste.md) um technische Entscheidungen.
+
+## Architekturkontext
+
+- Plattform: Flutter (Cross-Plattform, mobile first)
+- State Management: Riverpod
+- Datenquelle (Phase 1): lokale Daten (JSON/Quellcode)
+- Datenquelle (Phase 2): Remote-Quelle mit lokalem Fallback
 
 ## Technische Leitlinien
 
-- **Plattform:** Flutter (Cross-Plattform, mobile first)
 - **Architektur:**
   - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
   - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
@@ -21,6 +33,13 @@
   - Suche: Case-insensitive, nach Name (Vor- und Nachname)
   - Filter: Nach Fachbereich oder zugeordneten Kursen
 
+## Datenmodell und Schnittstellen
+
+- Importformat: JSON aus App-Bundle
+- Pflichtfelder: Name, E-Mail, Fachbereich
+- Optionale Felder: Telefon, Buero, Sprechstunden, Kurse
+- Schnittstelle intern: Such- und Filterfunktionen arbeiten auf in-Memory-Listen
+
 ## Offene Punkte
 
 - LDAP-Integration für Phase 2 planen
@@ -29,6 +48,12 @@
 - Adressdaten und Kartenverlinkung (Google Maps API?)
 - Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
 - Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus
+
+## Nicht enthalten
+
+- ❌ Vollständige LDAP-/Hochschul-Integration im MVP
+- ❌ In-App-Chat oder Ticketing mit Dozierenden
+- ❌ Automatische Übersetzung von Kontaktinformationen
 
 ---
 
@@ -69,4 +94,4 @@
 
 ---
 
-*Letzte Aktualisierung: 19.05.2026*
+*Letzte Aktualisierung: 2026-06-14*

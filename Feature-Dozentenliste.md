@@ -127,6 +127,14 @@ Nutzer können Dozenten und Ansprechpersonen einsehen, deren Kontaktinformatione
 
 ---
 
+## Nicht enthalten
+
+- ❌ Vollständige Synchronisation mit Hochschulverzeichnissen (LDAP/API) im MVP
+- ❌ In-App-Chat oder Ticketing mit Dozierenden
+- ❌ Automatische Übersetzung von Kontaktinformationen
+
+---
+
 ## Personas-Überblick für dieses Feature
 - **Tim**: Austauschstudent, braucht schnell Kontaktinfos, Sprachbarriere (Englische Namen/Infos hilfreich)
 - **Marco**: Möchte schnell Dozenten einer Vorlesung finden
@@ -143,4 +151,4 @@ Nutzer können Dozenten und Ansprechpersonen einsehen, deren Kontaktinformatione
 
 ---
 
-*Letzte Aktualisierung: 19.05.2026*
+*Letzte Aktualisierung: 2026-06-14*

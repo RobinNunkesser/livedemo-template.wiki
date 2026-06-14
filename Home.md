@@ -1,5 +1,19 @@
 # Projekt-Wiki
 
+## Navigation
+
+Die Navigation ist jetzt zentral organisiert:
+
+- Sidebar: siehe [_Sidebar](_Sidebar.md)
+- Footer: siehe [_Footer](_Footer.md)
+
+Für eine schnelle Orientierung startet ihr am besten mit:
+
+1. [Projektvision](Projektvision.md)
+2. [Scope](Scope.md)
+3. [Backlog](Backlog.md)
+4. [Feature: Mensaplan](Feature-Mensaplan.md)
+
 ## Ziel
 
 CampusFlow bündelt wichtige Campus-Informationen in einer Anwendung und erleichtert damit den Studienalltag auf Desktop und Mobilgeräten.
@@ -81,3 +95,12 @@ Diese Seiten sind für das Entwicklungsteam bestimmt und werden nicht aktiv mit 
 - [ADR-002: Datenquellenstrategie MVP](ADR-002-Datenquellenstrategie-MVP.md)
 - [ADR-003: Uebungsaufgaben SQLite CRUD](ADR-003-Uebungsaufgaben-SQLite-CRUD.md)
 - [Way of Working](WayOfWorking.md)
+
+---
+
+## Weitere sinnvolle Verbesserungen
+
+- Einheitliche Seitentemplates für Feature- und Tech-Design-Seiten (gleiche Kapitelreihenfolge)
+- "Zuletzt aktualisiert"-Zeile auf zentralen Seiten (z. B. Home, Backlog, Features)
+- Entscheidungstabelle auf Architekturseiten: Entscheidung, Grund, Auswirkung
+- Kurzer "Neu hier?"-Abschnitt mit 3 Schritten für neue Teammitglieder

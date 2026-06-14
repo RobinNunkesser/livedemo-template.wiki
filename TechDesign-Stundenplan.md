@@ -1,8 +1,20 @@
-# TechDesign-Stundenplan
+# Tech-Design: Stundenplan
+
+> **Teaminternes Dokument** - technische Umsetzungsdetails zum Feature Stundenplan.
+
+## Zweck
+
+Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stundenplan.md) um technische Entscheidungen.
+
+## Architekturkontext
+
+- Plattform: Flutter (Cross-Plattform, mobile first)
+- State Management: Riverpod
+- Datenquelle (Phase 1): lokale Daten (JSON/Quellcode)
+- Datenquelle (Phase 2): Remote-Quelle mit lokalem Fallback
 
 ## Technische Leitlinien
 
-- **Plattform:** Flutter (Cross-Plattform, mobile first)
 - **Architektur:**
   - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
   - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
@@ -19,12 +31,25 @@
 - **Validierung:** Struktur und Pflichtfelder werden beim Import geprüft
 - **Erweiterbarkeit:** Später Anbindung an API (z.B. Stundenplan-Backend) möglich
 
+## Datenmodell und Schnittstellen
+
+- Importformat: JSON aus App-Bundle
+- Pflichtfelder: Kursname, Zeit, Wochentag, Raum, Dozent
+- Rhythmusfeld: wöchentlich oder 14-tägig (gKW/uKW)
+- Schnittstelle intern: Provider liefert gefilterte Kurslisten für Tages- und Wochenansicht
+
 ## Offene Punkte
 
 - Mechanismus zur Verarbeitung von 14-tägigen Kursen (Berechnung gerade/ungerade Wochen)
 - Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
 - Datenschutz/DSGVO bei personenbezogenen Daten
 - Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus und Fallback-Logik
+
+## Nicht enthalten
+
+- ❌ Live-Synchronisation mit Hochschulsystemen im MVP
+- ❌ Push-Erinnerungen vor Vorlesungen
+- ❌ Automatische Raumänderungs-Benachrichtigungen
 
 ---
 
@@ -64,4 +89,4 @@
 
 ---
 
-*Letzte Aktualisierung: 18.05.2026*
+*Letzte Aktualisierung: 2026-06-14*

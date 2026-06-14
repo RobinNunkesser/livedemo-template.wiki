@@ -1,8 +1,20 @@
-# TechDesign-Übungsaufgaben
+# Tech-Design: Übungsaufgaben
+
+> **Teaminternes Dokument** - technische Umsetzungsdetails zum Feature Übungsaufgaben.
+
+## Zweck
+
+Dieses Dokument ergänzt die fachliche Seite [Feature: Übungsaufgaben](Feature-Übungsaufgaben.md) um technische Entscheidungen.
+
+## Architekturkontext
+
+- Plattform: Flutter (Cross-Plattform, mobile first)
+- State Management: Riverpod
+- Persistenz (Phase 1): lokal in SQLite
+- Datenquelle (Phase 2): Remote-Quelle mit lokalem Fallback
 
 ## Technische Leitlinien
 
-- **Plattform:** Flutter (Cross-Plattform, mobile first)
 - **Architektur:**
   - Trennung von UI, Logik und Datenzugriff (MVC-Variante, wie in Flutter üblich)
   - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
@@ -21,6 +33,13 @@
   - Standard: Nach Deadline aufsteigend
   - Optional: Nach Kurs, Priorität, Status
 
+## Datenmodell und Schnittstellen
+
+- Persistenzformat: SQLite (lokal)
+- Pflichtfelder: Titel, Kurs, Deadline, Status
+- Optionale Felder: Beschreibung, Prioritaet, Anhaenge
+- Schnittstelle intern: Repository stellt CRUD + Filter/Sortierung bereit
+
 ## Offene Punkte
 
 - SQLite-Schema und Migrationsstrategie festlegen
@@ -29,6 +48,12 @@
 - Migration zu Remote-Quelle (Phase 2): LMS-API-Integration und Synchronisationsmechanismus
 - Synchronisation mit Hochschulsystemen (iCal-Export, Webhook?)
 - Duplikatvermeidung bei mehrfachem Sync
+
+## Nicht enthalten
+
+- ❌ LMS-/Hochschul-API-Synchronisation im MVP
+- ❌ Team-/Gruppenaufgaben mit Mehrnutzer-Kollaboration
+- ❌ Automatische Priorisierung durch KI-Regeln
 
 ---
 
@@ -63,4 +88,4 @@
 
 ---
 
-*Letzte Aktualisierung: 19.05.2026*
+*Letzte Aktualisierung: 2026-06-14*

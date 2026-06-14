@@ -6,7 +6,7 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 
 **Dokumentgrenze (fachlich):**
 - Diese Seite beschreibt fachliche Anforderungen, Use Case und Abnahme.
-- Technische Umsetzungsdetails werden im separaten Dokument „Tech-Design: Stundenplan“ festgehalten.
+- Technische Umsetzungsdetails werden im separaten Dokument [Tech-Design: Stundenplan](TechDesign-Stundenplan.md) festgehalten.
 
 **Relevante Personas:**
 - **Marco** (plant Woche, braucht Übersicht)
@@ -72,6 +72,14 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 
 ---
 
+## Nicht enthalten
+
+- ❌ Stundenplan-Synchronisation mit Hochschulsystemen (MVP ohne externe Kopplung)
+- ❌ Push-Erinnerungen vor Vorlesungsbeginn
+- ❌ Automatische Raumänderungs-Benachrichtigungen
+
+---
+
 ## Abnahme
 
 | Anforderung | Personas | Erfüllt | Bemerkung |
@@ -100,3 +108,7 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 ## Offene Punkte
 - Synchronisation mit Hochschulsystemen?
 - Technische Umsetzung siehe Tech-Design
+
+---
+
+*Letzte Aktualisierung: 2026-06-14*

@@ -38,7 +38,7 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 ### Hauptfluss (HF): Speisen des heutigen Tages anzeigen
 
 1. Nutzer öffnet CampusFlow-App auf der Startseite
-2. System lädt automatisch Mensaplan für **heutigen Datum** (Datenquelle: OpenMensa-API, Canteen ID 6)
+2. System lädt automatisch Mensaplan für **das heutige Datum** (Datenquelle: OpenMensa-API, Canteen ID 6)
 3. System erhält Speisenliste als JSON mit: Gericht-ID, Name, Kategorie, Preisen, optionalen Bild-URLs, Allergenen, Zusatzstoffen
 4. System stellt dar:
    - **Gerichtname** (z.B. "Hähnchen-Curry mit Reis")
@@ -117,13 +117,13 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 
 **Auslöser:** Nutzer aktiviert "Als Standard speichern" im Filter-Panel
 
-4d. Nutzer speichert aktuell gewaehlte Allergene/Zusatzstoffe als Standard
+4d. Nutzer speichert aktuell gewählte Allergene/Zusatzstoffe als Standard
 
-4e. System speichert die Auswahl **lokal auf dem Geraet** (ohne Login)
+4e. System speichert die Auswahl **lokal auf dem Gerät** (ohne Login)
 
-4f. Bei naechstem Oeffnen des Mensaplans wendet das System die gespeicherten Filter automatisch an
+4f. Beim nächsten Öffnen des Mensaplans wendet das System die gespeicherten Filter automatisch an
 
-4g. Nutzer kann gespeicherte Filter jederzeit bearbeiten oder per "Filter zuruecksetzen" loeschen
+4g. Nutzer kann gespeicherte Filter jederzeit bearbeiten oder per "Filter zurücksetzen" löschen
 
 4h. → **Alternate Flow 1D endet erfolgreich**: Wiederkehrende Nutzer sparen Zeit
 
@@ -217,7 +217,7 @@ Nach Hauptfluss oder Alternate Flows:
 Nach Exception:
 - ✅ Nutzer sieht klare Fehlermeldung
 - ✅ Nutzer kann reagieren: neu laden oder später versuchen
-- ✅ Fehler ist intern fuer das Projektteam geloggt
+- ✅ Fehler ist intern für das Projektteam geloggt
 
 ---
 
@@ -305,3 +305,7 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 - **Sarah**: Muss barrierefrei (Screenreader, Kontrast, Keyboard) nutzbar sein
 - **Dr. Julia**: Allergie-Filter ist **KRITISCH** (wie Anja); zuverlässige Daten essentiell
 - **Peter**: Mobile-First erforderlich; keine Komplexität (intuitive Bedienung)
+
+---
+
+*Letzte Aktualisierung: 2026-06-14*

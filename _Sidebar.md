@@ -26,6 +26,7 @@
 ## UI-Planung
 
 - [UI-Architektur](UI-Architektur)
+- [UI-Mid-Fi mit HTML](UI-MidFi-HTML)
 
 ## Architektur
 

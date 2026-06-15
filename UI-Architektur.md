@@ -67,4 +67,4 @@ Für die Abstimmung mit Stakeholdern empfehlen wir pro Feature immer dieselbe Re
 
 ## Nächster Schritt
 
-Die konkreten UI-Flows stehen in den Feature-Seiten und in dieser Übersicht. Visuelle Prototypen kommen erst nach der fachlichen Abstimmung hinzu und werden dann pro Feature ergänzt.
+Die konkreten UI-Flows stehen in den Feature-Seiten und in dieser Übersicht. Der nächste Schritt ist ein HTML-Mid-Fi-Prototyp, der in [UI-Mid-Fi mit HTML](UI-MidFi-HTML.md) konkretisiert wird.

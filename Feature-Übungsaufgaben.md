@@ -16,16 +16,17 @@ Nutzer können ihre Übungsaufgaben und Hausarbeiten zentral verwalten, Deadline
 
 ---
 
-## UI-Flow für Stakeholder-Review
+## Text-Review für Stakeholder
 
-Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für die Übungsaufgaben sollte die erste UI-Abstimmung diesen Flow prüfen:
+Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für die Übungsaufgaben sollte die erste Abstimmung diese textuellen Punkte prüfen:
 
-1. **Wechsel aus dem Stundenplan** - Nutzer gelangt über die Tab-Navigation in die Übungsaufgaben.
-2. **Aufgabenliste** - Aufgaben sind nach Deadline sortiert und zeigen Status, Kurs und Priorität.
-3. **Detailansicht** - Nutzer öffnet eine Aufgabe für Beschreibung und weitere Informationen.
+1. **Einstieg** - Nutzer gelangt über die Tab-Navigation in die Übungsaufgaben.
+2. **Inhalt** - Aufgaben sind nach Deadline sortiert und zeigen Status, Kurs und Priorität.
+3. **Detailzugriff** - Nutzer öffnet eine Aufgabe für Beschreibung und weitere Informationen.
 4. **Bearbeiten/Anlegen** - Ein Formular oder Dialog ermöglicht das Erstellen und Ändern von Aufgaben.
-5. **Filter- und Sortierpanel** - Kurs- oder Prioritätsfilter sind schnell erreichbar.
+5. **Filterung** - Kurs- oder Prioritätsfilter sind schnell erreichbar.
 6. **Leer- und Fehlerzustand** - Keine Aufgaben oder fehlerhafte Eingaben werden klar kommuniziert.
+7. **Wichtiger Hinweis** - Diese Abstimmung definiert noch kein konkretes visuelles Layout.
 
 ## Use Case 3.0: Übungsaufgaben einsehen und verwalten
 

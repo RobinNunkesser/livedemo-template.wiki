@@ -18,14 +18,15 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 
 ---
 
-## UI-Flow für Stakeholder-Review
+## Text-Review für Stakeholder
 
-Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Mensaplan reicht für die erste Abstimmung dieser kurze Flow:
+Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Mensaplan reichen für die erste Abstimmung diese textuellen Punkte:
 
-1. **Wechsel aus dem Stundenplan** - Nutzer gelangt über die Tab-Navigation in den Mensaplan.
-2. **Speisenliste** - Gerichte werden mit Name, Kategorie, Preis und optionalem Bild angezeigt.
-3. **Filter-Panel** - Nutzer öffnet Allergene oder Kategorien und sieht die Auswirkungen direkt in der Liste.
+1. **Einstieg** - Nutzer gelangt über die Tab-Navigation in den Mensaplan.
+2. **Inhalt** - Gerichte werden mit Name, Kategorie, Preis und optionalem Bild angezeigt.
+3. **Interaktion** - Nutzer öffnet Allergene oder Kategorien und sieht die Auswirkungen direkt in der Liste.
 4. **Leer- oder Fehlerzustand** - Wenn keine Daten oder kein offenes Angebot vorliegt, erscheint eine klare Meldung mit Neu-Laden.
+5. **Wichtiger Hinweis** - Diese Abstimmung legt noch kein konkretes visuelles Layout fest.
 
 ## Use Case 3.0: Tagesmenü einsehen und filtern
 

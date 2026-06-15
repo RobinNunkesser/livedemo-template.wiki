@@ -15,15 +15,16 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 
 ---
 
-## UI-Flow für Stakeholder-Review
+## Text-Review für Stakeholder
 
-Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Stundenplan ist für die erste Abstimmung dieser Flow relevant:
+Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Stundenplan sind für die erste Abstimmung diese textuellen Punkte relevant:
 
-1. **Direkter Einstieg** - Die App öffnet im Stundenplan-Bereich.
-2. **Wochenansicht** - Die Kurse der aktuellen Woche erscheinen in einer klaren Liste oder Rasteransicht.
-3. **Tagesansicht** - Nutzer wechselt zwischen Wochen- und Tagesfokus.
-4. **Filter/Detailansicht** - Kursdetails, Dozent und Raum sind ohne Medienbruch erreichbar.
+1. **Einstieg** - Die App öffnet im Stundenplan-Bereich.
+2. **Inhalt** - Die Kurse der aktuellen Woche sind vollständig sichtbar.
+3. **Interaktion** - Nutzer wechselt zwischen Wochen- und Tagesfokus.
+4. **Detailzugriff** - Kursdetails, Dozent und Raum sind ohne Medienbruch erreichbar.
 5. **Leerzustand** - Wenn keine Kurse vorliegen, wird dies direkt und verständlich angezeigt.
+6. **Wichtiger Hinweis** - Diese Abstimmung definiert noch kein konkretes visuelles Layout.
 
 ## Use Case 3.0: Stundenplan einsehen und nutzen
 

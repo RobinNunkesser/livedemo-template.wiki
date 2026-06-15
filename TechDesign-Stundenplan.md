@@ -25,6 +25,11 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stun
   - Kursname, Zeit, Wochentag, Raum, Dozent (Pflichtfelder)
   - Rhythmus: wöchentlich (Standard) oder 14-täglich (mit Angabe: gerade/ungerade Kalenderwochen, gKW/uKW)
   - ggf. weitere Zusatzinfos
+- **14-tägige Kurse (dynamische Berechnung):** Kurse mit Rhythmus "14-täglich" werden basierend auf gerade/ungerade Kalenderwochen berechnet:
+  - Kalenderwochen sind standardmäßig ISO 8601 (Woche 1 = erste Woche mit Donnerstag im neuen Jahr)
+  - **gKW (gerade Kalenderwochen):** Kurse in KW 2, 4, 6, 8, ...
+  - **uKW (ungerade Kalenderwochen):** Kurse in KW 1, 3, 5, 7, ...
+  - Semesterstart/-ende: Wird in den Kursdaten optional als Feldsätze dokumentiert; die App filtert nicht aktiv nach Semestergrenzen, sondern zeigt alle relevanten Wochen der 14-tägigen Kurse an.
 - **Datenzugriff:**
   - Beim App-Start wird die Datei aus dem App-Bundle gelesen und in ein internes Modell überführt
   - Später: Remote-Quelle mit Download und lokalem Caching möglich
@@ -40,7 +45,6 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stun
 
 ## Offene Punkte
 
-- Mechanismus zur Verarbeitung von 14-tägigen Kursen (Berechnung gerade/ungerade Wochen)
 - Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
 - Datenschutz/DSGVO bei personenbezogenen Daten
 - Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus und Fallback-Logik
@@ -89,4 +93,4 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stun
 
 ---
 
-*Letzte Aktualisierung: 2026-06-14*
+*Letzte Aktualisierung: 2026-06-15*

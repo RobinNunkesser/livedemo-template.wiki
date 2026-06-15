@@ -14,6 +14,7 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Mensaplan](Feature-Mensap
 
 ## Technische Leitlinien
 
+- **Caching-Strategie:** Kein Caching; Mensadaten werden bei jeder Anfrage live von der OpenMensa-API abgerufen. Dies sichert, dass Benutzer immer die aktuellen Menus sehen. Lokal werden nur Benutzereinstellungen (Filter, Allergene) gecacht.
 - API-Fehler: nutzerfreundliche Fehlermeldung plus manuelles Neu-Laden
 - Wiederholungsversuche: begrenzt und ohne Blockierung der UI
 - Datenvalidierung vor Anzeige: unvollständige oder ungültige Datensätze werden nicht gerendert
@@ -40,10 +41,9 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Mensaplan](Feature-Mensap
 
 ## Offene technische Entscheidungen
 
-- Caching-Strategie für Mensadaten (live vs. kurzzeitiger Cache)
 - Konkrete Retry-Politik bei API-Timeouts
 - Einheitliches Format für interne Fehlerprotokolle
 
 ---
 
-*Letzte Aktualisierung: 2026-06-14*
+*Letzte Aktualisierung: 2026-06-15*

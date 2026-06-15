@@ -40,9 +40,48 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Übungsaufgaben](Feature-
 - Optionale Felder: Beschreibung, Prioritaet, Anhaenge
 - Schnittstelle intern: Repository stellt CRUD + Filter/Sortierung bereit
 
+## SQLite-Schema und Migrationsstrategie
+
+**Entschiedenes Schema (v1):**
+
+```sql
+CREATE TABLE tasks (
+  id TEXT PRIMARY KEY,
+  titel TEXT NOT NULL,
+  beschreibung TEXT,
+  kurs TEXT NOT NULL,
+  deadline TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('offen', 'in_bearbeitung', 'erledigt')),
+  prioritaet TEXT DEFAULT 'normal' CHECK(prioritaet IN ('niedrig', 'normal', 'hoch')),
+  erstellt TEXT NOT NULL,
+  aktualisiert TEXT NOT NULL,
+  bearbeiter TEXT,
+  anhaenge TEXT DEFAULT '[]'
+);
+
+CREATE INDEX idx_deadline ON tasks(deadline);
+CREATE INDEX idx_status ON tasks(status);
+CREATE INDEX idx_kurs ON tasks(kurs);
+```
+
+**Migrationsstrategie:**
+- **Schema-Versionierung:** Eine Tabelle `schema_version` speichert die aktuelle Schemaversion.
+- **Migration on Startup:** Bei App-Start wird geprüft, ob Schemaversion v1 existiert. Wenn nicht, wird das neue Schema erstellt.
+- **Zukünftige Versionen:** Migrationen werden als nummerierte SQL-Skripte versioniert (migrate_v1_to_v2.sql, etc.).
+- **Fehlerbehandlung:** Bei Migrationsfehler wird ein aussagekräftiges Logging durchgeführt; die App zeigt eine Fehlermeldung und gibt dem Nutzer die Möglichkeit, zu wiederholen oder die App neu zu starten.
+
+**Beispiel Migrationskontrolle (Flutter/Dart):**
+```dart
+final db = await openDatabase(databasesPath);
+final version = await db.rawQuery('PRAGMA user_version');
+if (version == 0) {
+  await db.execute(schema_v1_sql);
+  await db.rawUpdate('PRAGMA user_version = 1');
+}
+```
+
 ## Offene Punkte
 
-- SQLite-Schema und Migrationsstrategie festlegen
 - Fehlerbehandlung bei fehlenden oder ungültigen Daten
 - Benachrichtigungen (Local Notifications) für bevorstehende Deadlines
 - Migration zu Remote-Quelle (Phase 2): LMS-API-Integration und Synchronisationsmechanismus
@@ -88,4 +127,4 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Übungsaufgaben](Feature-
 
 ---
 
-*Letzte Aktualisierung: 2026-06-14*
+*Letzte Aktualisierung: 2026-06-15*

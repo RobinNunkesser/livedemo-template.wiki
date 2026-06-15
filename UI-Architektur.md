@@ -46,6 +46,69 @@ flowchart TD
 - Fehlerzustand mit klarer Meldung und Wiederholungsmöglichkeit
 - Barrierefreie Bedienelemente mit sichtbarem Fokus und Screenreader-Text
 
+## Wireframe-Skizzen
+
+### Mensaplan
+
+```text
++--------------------------------------------------+
+| Mensaplan                                         |
+| [Filter] [Allergene] [Kategorien]                |
++--------------------------------------------------+
+| Gerichtname        | Kategorie | Preis | Bild    |
+| Hähnchen-Curry     | Fleisch   | 3,50  | [img]   |
+| Vegetarische Bowl  | Vegan     | 3,20  | [img]   |
+| Gemüsesuppe        | Vegan     | 2,90  | [img]   |
++--------------------------------------------------+
+| [Neu laden]                                      |
++--------------------------------------------------+
+```
+
+### Stundenplan
+
+```text
++--------------------------------------------------+
+| Stundenplan      | [Woche] [Tag] [Filter]        |
++--------------------------------------------------+
+| Mo 08:00  Mathe 1         Raum 101   Dr. M.      |
+| Mo 10:00  Programmieren   Raum 202   Prof. S.    |
+| Di 14:00  Englisch        Raum 303   Prof. J.    |
++--------------------------------------------------+
+| Details zu ausgewähltem Kurs                     |
+| Kursname | Zeit | Raum | Dozent | Rhythmus       |
++--------------------------------------------------+
+```
+
+### Übungsaufgaben
+
+```text
++--------------------------------------------------+
+| Übungsaufgaben   | [Neue Aufgabe] [Filter]       |
++--------------------------------------------------+
+| [ ] Mathe Kap. 3        24.05.  Kurs A  hoch     |
+| [x] Programmieren Lab    22.05.  Kurs B  normal   |
+| [ ] Thesis Exposé        01.06.  Kurs C  hoch     |
++--------------------------------------------------+
+| Details / Bearbeiten                             |
+| Titel | Beschreibung | Deadline | Priorität      |
++--------------------------------------------------+
+```
+
+### Dozentenliste
+
+```text
++--------------------------------------------------+
+| Dozentenliste    [Suche.............] [Filter]   |
++--------------------------------------------------+
+| Prof. Dr. Schmidt     Informatik    [E-Mail]     |
+| Dr. Müller            Mathematik    [E-Mail]     |
+| Prof. Jones           Sprachen      [E-Mail]     |
++--------------------------------------------------+
+| Details zu ausgewählter Person                   |
+| Name | E-Mail | Sprechstunden | Büro | Kurse      |
++--------------------------------------------------+
+```
+
 ## Stakeholder-Review-Format
 
 Für die Abstimmung mit Stakeholdern empfehlen wir pro Feature immer dieselbe Reihenfolge:
@@ -59,4 +122,4 @@ Für die Abstimmung mit Stakeholdern empfehlen wir pro Feature immer dieselbe Re
 
 ## Nächster Schritt
 
-Die konkreten UI-Flows stehen in den Feature-Seiten. Dort kann später pro Feature ein visuelles Mockup oder ein Link zu einem externen Prototyp ergänzt werden.
+Die konkreten UI-Flows und Wireframe-Skizzen stehen in den Feature-Seiten und in dieser Übersicht. Dort kann später pro Feature ein visuelles Mockup oder ein Link zu einem externen Prototyp ergänzt werden.

@@ -23,6 +23,10 @@
 - [Tech-Design: Übungsaufgaben](TechDesign-Übungsaufgaben)
 - [Tech-Design: Dozentenliste](TechDesign-Dozentenliste)
 
+## UI-Planung
+
+- [UI-Architektur](UI-Architektur)
+
 ## Architektur
 
 - [Architekturentscheidungen](Architekturentscheidungen)

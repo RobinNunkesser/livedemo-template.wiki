@@ -1,0 +1,58 @@
+# UI-Architektur
+
+## Ziel
+
+Diese Seite beschreibt die UI-Struktur von CampusFlow so, dass Stakeholder früh über Navigation, Screen-Abfolgen und gemeinsame Komponenten sprechen können. Sie ist bewusst leichtgewichtig und dient als Brücke zwischen fachlichen Feature-Seiten und einer späteren visuellen Ausarbeitung.
+
+## Leitlinien
+
+- Die App folgt einer klaren, tab-basierten Navigation mit vier Kernbereichen: Mensaplan, Stundenplan, Übungsaufgaben und Dozentenliste.
+- Jede Feature-Seite beschreibt zusätzlich einen kurzen UI-Flow mit den wichtigsten Screens und Interaktionen.
+- Gemeinsame UI-Elemente werden über alle Features hinweg konsistent verwendet, damit Stakeholder dieselben Muster wiedererkennen.
+- Für die MVP-Abstimmung reichen textuelle Flows und einfache Skizzen; hochaufgelöste Mockups sind dafür nicht erforderlich.
+
+## Seiten-Hierarchie
+
+```mermaid
+flowchart TD
+    Home[Startseite] --> MP[Mensaplan]
+    Home --> SP[Stundenplan]
+    Home --> UA[Übungsaufgaben]
+    Home --> DL[Dozentenliste]
+    Home --> VP[Weitere Infos / Team intern]
+    MP --> MPD[Detail / Filter]
+    SP --> SPD[Detail / Filter]
+    UA --> UAD[Detail / Bearbeiten]
+    DL --> DLD[Detail / Kontakt]
+```
+
+## Gemeinsame Navigation
+
+- **Startseite:** Einstiegspunkt mit Schnellzugriff auf die vier Kernbereiche.
+- **Kernnavigation:** Die vier Feature-Bereiche sind gleichrangig und jederzeit erreichbar.
+- **Zurück-Verhalten:** Detailseiten kehren mit einem klaren Zurück-Pfad zur jeweiligen Liste zurück.
+- **Filterzustand:** Aktivierte Filter bleiben innerhalb eines Feature-Bereichs nachvollziehbar sichtbar.
+
+## Gemeinsame Komponenten
+
+- Listenansicht für Einträge mit Titel, Kurzinfos und Statushinweisen
+- Detailansicht für vertiefte Informationen
+- Filterleiste oder Filter-Panel für Auswahl und Eingrenzung
+- Leerzustand für „keine Daten vorhanden“
+- Fehlerzustand mit klarer Meldung und Wiederholungsmöglichkeit
+- Barrierefreie Bedienelemente mit sichtbarem Fokus und Screenreader-Text
+
+## Stakeholder-Review-Format
+
+Für die Abstimmung mit Stakeholdern empfehlen wir pro Feature immer dieselbe Reihenfolge:
+
+1. Ziel des Screens
+2. Einstieg in den Flow
+3. Liste der sichtbaren Screens
+4. Wichtige Interaktionen
+5. Fehler- und Leerzustände
+6. Offene Fragen
+
+## Nächster Schritt
+
+Die konkreten UI-Flows stehen in den Feature-Seiten. Dort kann später pro Feature ein visuelles Mockup oder ein Link zu einem externen Prototyp ergänzt werden.

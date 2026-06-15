@@ -16,6 +16,17 @@ Nutzer können Dozenten und Ansprechpersonen einsehen, deren Kontaktinformatione
 
 ---
 
+## UI-Flow für Stakeholder-Review
+
+Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für die Dozentenliste bietet sich für die erste Abstimmung dieser Flow an:
+
+1. **Startseite / Dozenten-Kachel** - Nutzer springt direkt in die Personenliste.
+2. **Listenansicht** - Dozenten werden mit Name, Titel und Kurzinfos angezeigt.
+3. **Suche oder Kursfilter** - Nutzer grenzt die Liste live ein.
+4. **Detailansicht** - E-Mail, Sprechstunden und Büroinfos sind in einem klaren Detailscreen sichtbar.
+5. **Kontaktaktion** - E-Mail wird direkt aus der App angestoßen.
+6. **Leer- oder Teilzustand** - Fehlende Informationen werden sichtbar, aber nicht blockierend dargestellt.
+
 ## Use Case 3.0: Dozentenliste durchsuchen und Kontaktinfos einsehen
 
 ### Primärer Akteur

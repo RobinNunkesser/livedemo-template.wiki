@@ -18,6 +18,15 @@ Nutzer können den aktuellen Mensaplan (Speisen des heutigen Tages) einsehen und
 
 ---
 
+## UI-Flow für Stakeholder-Review
+
+Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Mensaplan reicht für die erste Abstimmung dieser kurze Flow:
+
+1. **Startseite / Mensa-Kachel** - Nutzer erkennt sofort den heutigen Tagesmenü-Status.
+2. **Speisenliste** - Gerichte werden mit Name, Kategorie, Preis und optionalem Bild angezeigt.
+3. **Filter-Panel** - Nutzer öffnet Allergene oder Kategorien und sieht die Auswirkungen direkt in der Liste.
+4. **Leer- oder Fehlerzustand** - Wenn keine Daten oder kein offenes Angebot vorliegt, erscheint eine klare Meldung mit Neu-Laden.
+
 ## Use Case 3.0: Tagesmenü einsehen und filtern
 
 ### Primärer Akteur

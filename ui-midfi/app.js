@@ -2,8 +2,15 @@ function setupStundenplan() {
   var sheet = document.getElementById("detailSheet");
   var closeButton = document.getElementById("closeDetail");
   var viewButtons = document.querySelectorAll("[data-view]");
-  var chips = document.querySelectorAll(".chip");
   var emptyToggle = document.getElementById("toggleEmpty");
+  var openFilterSheetButton = document.getElementById("openFilterSheet");
+  var filterSheet = document.getElementById("filterSheet");
+  var closeFilterSheetButton = document.getElementById("closeFilterSheet");
+  var applyFiltersButton = document.getElementById("applyFilters");
+  var resetFiltersButton = document.getElementById("resetFilters");
+  var filterForm = document.getElementById("filterForm");
+  var sheetBackdrop = document.getElementById("sheetBackdrop");
+  var activeFiltersText = document.getElementById("activeFiltersText");
   var list = document.getElementById("courseList");
   var emptyState = document.getElementById("emptyState");
   var scheduleRange = document.getElementById("scheduleRange");
@@ -13,6 +20,16 @@ function setupStundenplan() {
   var detailLecturer = document.getElementById("detailLecturer");
   var detailRhythm = document.getElementById("detailRhythm");
   var activeView = "week";
+  var appliedFilters = {
+    lecturers: [],
+    rooms: [],
+    onlyRhythm14: false
+  };
+  var draftFilters = {
+    lecturers: [],
+    rooms: [],
+    onlyRhythm14: false
+  };
 
   var scheduleData = {
     week: {
@@ -67,19 +84,105 @@ function setupStundenplan() {
 
   if (!sheet) return;
 
-  function renderCards() {
-    var viewData = scheduleData[activeView];
-    var activeFilters = Array.prototype.slice
-      .call(document.querySelectorAll(".chip.active"))
-      .map(function (chip) {
-        return chip.textContent.toLowerCase();
+  function cloneFilters(source) {
+    return {
+      lecturers: source.lecturers.slice(),
+      rooms: source.rooms.slice(),
+      onlyRhythm14: source.onlyRhythm14
+    };
+  }
+
+  function updateFilterSummary() {
+    var parts = [];
+    if (appliedFilters.lecturers.length > 0) {
+      parts.push("Dozent: " + appliedFilters.lecturers.join(", "));
+    }
+    if (appliedFilters.rooms.length > 0) {
+      parts.push("Raum: " + appliedFilters.rooms.join(", "));
+    }
+    if (appliedFilters.onlyRhythm14) {
+      parts.push("Nur 14-taegig");
+    }
+    activeFiltersText.textContent = parts.length > 0 ? parts.join(" | ") : "Keine aktiven Filter";
+  }
+
+  function writeDraftToForm() {
+    if (!filterForm) return;
+    var lecturerBoxes = filterForm.querySelectorAll('input[name="lecturer"]');
+    var roomBoxes = filterForm.querySelectorAll('input[name="room"]');
+    var rhythmBox = filterForm.querySelector('input[name="rhythm14"]');
+
+    lecturerBoxes.forEach(function (box) {
+      box.checked = draftFilters.lecturers.indexOf(box.value) > -1;
+    });
+    roomBoxes.forEach(function (box) {
+      box.checked = draftFilters.rooms.indexOf(box.value) > -1;
+    });
+    if (rhythmBox) {
+      rhythmBox.checked = draftFilters.onlyRhythm14;
+    }
+  }
+
+  function readDraftFromForm() {
+    if (!filterForm) return;
+    var lecturerBoxes = filterForm.querySelectorAll('input[name="lecturer"]');
+    var roomBoxes = filterForm.querySelectorAll('input[name="room"]');
+    var rhythmBox = filterForm.querySelector('input[name="rhythm14"]');
+
+    draftFilters.lecturers = Array.prototype.slice
+      .call(lecturerBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
       });
 
+    draftFilters.rooms = Array.prototype.slice
+      .call(roomBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+
+    draftFilters.onlyRhythm14 = rhythmBox ? rhythmBox.checked : false;
+  }
+
+  function closeAllSheets() {
+    sheet.classList.remove("open");
+    filterSheet.classList.remove("open");
+    sheetBackdrop.classList.remove("open");
+  }
+
+  function openFilterSheet() {
+    draftFilters = cloneFilters(appliedFilters);
+    writeDraftToForm();
+    sheet.classList.remove("open");
+    filterSheet.classList.add("open");
+    sheetBackdrop.classList.add("open");
+  }
+
+  function renderCards() {
+    var viewData = scheduleData[activeView];
     var courses = viewData.courses.slice();
 
-    if (activeFilters.indexOf("14-taegig") > -1) {
+    if (appliedFilters.onlyRhythm14) {
       courses = courses.filter(function (course) {
         return (course.rhythm || "").indexOf("14-taegig") > -1;
+      });
+    }
+
+    if (appliedFilters.lecturers.length > 0) {
+      courses = courses.filter(function (course) {
+        return appliedFilters.lecturers.indexOf(course.lecturer) > -1;
+      });
+    }
+
+    if (appliedFilters.rooms.length > 0) {
+      courses = courses.filter(function (course) {
+        return appliedFilters.rooms.indexOf(course.room) > -1;
       });
     }
 
@@ -147,17 +250,48 @@ function setupStundenplan() {
       button.classList.add("active");
       activeView = button.dataset.view;
       renderCards();
-      sheet.classList.remove("open");
+      closeAllSheets();
     });
   });
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chip.classList.toggle("active");
-      renderCards();
-      sheet.classList.remove("open");
+  if (openFilterSheetButton) {
+    openFilterSheetButton.addEventListener("click", function () {
+      openFilterSheet();
     });
-  });
+  }
+
+  if (closeFilterSheetButton) {
+    closeFilterSheetButton.addEventListener("click", function () {
+      closeAllSheets();
+    });
+  }
+
+  if (sheetBackdrop) {
+    sheetBackdrop.addEventListener("click", function () {
+      closeAllSheets();
+    });
+  }
+
+  if (applyFiltersButton) {
+    applyFiltersButton.addEventListener("click", function () {
+      readDraftFromForm();
+      appliedFilters = cloneFilters(draftFilters);
+      updateFilterSummary();
+      renderCards();
+      closeAllSheets();
+    });
+  }
+
+  if (resetFiltersButton) {
+    resetFiltersButton.addEventListener("click", function () {
+      draftFilters = {
+        lecturers: [],
+        rooms: [],
+        onlyRhythm14: false
+      };
+      writeDraftToForm();
+    });
+  }
 
   if (emptyToggle) {
     emptyToggle.addEventListener("click", function () {
@@ -169,10 +303,11 @@ function setupStundenplan() {
         emptyState.style.display = "none";
         list.style.display = "block";
       }
-      sheet.classList.remove("open");
+      closeAllSheets();
     });
   }
 
+  updateFilterSummary();
   renderCards();
 }
 

@@ -202,6 +202,7 @@ Nicht verwendet werden soll ein kompletter „finaler“ Material-Look. Der Prot
 Für den ersten HTML-Mid-Fi-Prototyp sollte nur `stundenplan.html` gebaut werden. Die anderen Bereiche werden zunächst als einfache Navigationseinträge oder Platzhalter angelegt, damit der Review-Fokus auf einem Flow bleibt.
 
 Aktueller Stand: Der Wechsel zwischen Wochen- und Tagesansicht ist im HTML-Prototyp bereits umgesetzt und rendert unterschiedliche Kursdaten.
+Aktueller Stand: Die Filterung im Stundenplan ist als eigener Bottom-Sheet-Dialog mit Anwenden und Zuruecksetzen umgesetzt.
 
 ## Nächster Schritt
 

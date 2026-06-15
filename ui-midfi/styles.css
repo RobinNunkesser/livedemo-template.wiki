@@ -90,6 +90,20 @@ body {
   cursor: pointer;
 }
 
+.filter-summary {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+
+.filter-summary p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .segment button.active,
 .chips button.active {
   background: var(--chip-active);
@@ -215,6 +229,40 @@ body {
 
 .detail-sheet.open {
   display: block;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.32);
+  display: none;
+}
+
+.sheet-backdrop.open {
+  display: block;
+}
+
+.filter-sheet .filter-group {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.filter-sheet legend {
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.filter-sheet label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.filter-sheet input[type="checkbox"] {
+  margin-right: 8px;
 }
 
 .detail-sheet h2 {

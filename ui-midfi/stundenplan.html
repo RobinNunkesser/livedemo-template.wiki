@@ -23,13 +23,12 @@
           <button data-view="day">Tag</button>
         </section>
 
-        <section class="chips" aria-label="Filter">
-          <button class="chip">Dozent</button>
-          <button class="chip">Raum</button>
-          <button class="chip">14-taegig</button>
+        <section class="filter-summary" aria-label="Filterstatus">
+          <p id="activeFiltersText">Keine aktiven Filter</p>
         </section>
 
         <div class="row-actions">
+          <button id="openFilterSheet" class="button">Filter oeffnen</button>
           <button id="toggleEmpty" class="button">Leerzustand testen</button>
         </div>
 
@@ -43,6 +42,37 @@
           Datenquelle: lokale Stundenplandaten (MVP).
         </section>
       </main>
+
+      <div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+      <aside id="filterSheet" class="detail-sheet filter-sheet" aria-label="Filterdialog">
+        <h2>Filter</h2>
+        <form id="filterForm">
+          <fieldset class="filter-group">
+            <legend>Dozent</legend>
+            <label><input type="checkbox" name="lecturer" value="Dr. M." /> Dr. M.</label>
+            <label><input type="checkbox" name="lecturer" value="Prof. S." /> Prof. S.</label>
+            <label><input type="checkbox" name="lecturer" value="Prof. J." /> Prof. J.</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Raum</legend>
+            <label><input type="checkbox" name="room" value="Raum 101" /> Raum 101</label>
+            <label><input type="checkbox" name="room" value="Raum 202" /> Raum 202</label>
+            <label><input type="checkbox" name="room" value="Raum 303" /> Raum 303</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Rhythmus</legend>
+            <label><input type="checkbox" name="rhythm14" value="14" /> Nur 14-taegige Kurse</label>
+          </fieldset>
+        </form>
+        <div class="row-actions">
+          <button id="resetFilters" class="button" type="button">Zuruecksetzen</button>
+          <button id="applyFilters" class="button" type="button">Anwenden</button>
+          <button id="closeFilterSheet" class="button" type="button">Schliessen</button>
+        </div>
+      </aside>
 
       <aside id="detailSheet" class="detail-sheet" aria-label="Kursdetails">
         <button id="closeDetail" class="close-button">Schliessen</button>

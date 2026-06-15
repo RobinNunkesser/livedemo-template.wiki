@@ -6,6 +6,7 @@
 - [Projektvision](Projektvision)
 - [Scope](Scope)
 - [Backlog](Backlog)
+- [Sprint 1 Plan](Sprint-1-Plan)
 - [Personas](Personas)
 - [Glossar](Glossar)
 

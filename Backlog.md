@@ -14,6 +14,14 @@ Kommentare, Rückfragen und Feedback bitte direkt auf der jeweiligen Feature-Sei
 
 ---
 
+## Umsetzung nach Mid-Fi-Abnahme
+
+Der Mid-Fi-Prototyp ist abgenommen. Die konkrete Umsetzungsplanung für den Start liegt hier:
+
+- [Sprint 1 Plan](Sprint-1-Plan.md)
+
+---
+
 ## Features
 
 | Priorität | Feature | Use Case | Relevante Personas | Anforderung | Status | Issue |

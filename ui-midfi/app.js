@@ -22,13 +22,11 @@ function setupStundenplan() {
   var activeView = "week";
   var appliedFilters = {
     lecturers: [],
-    rooms: [],
-    onlyRhythm14: false
+    rooms: []
   };
   var draftFilters = {
     lecturers: [],
-    rooms: [],
-    onlyRhythm14: false
+    rooms: []
   };
 
   var scheduleData = {
@@ -87,8 +85,7 @@ function setupStundenplan() {
   function cloneFilters(source) {
     return {
       lecturers: source.lecturers.slice(),
-      rooms: source.rooms.slice(),
-      onlyRhythm14: source.onlyRhythm14
+      rooms: source.rooms.slice()
     };
   }
 
@@ -100,9 +97,6 @@ function setupStundenplan() {
     if (appliedFilters.rooms.length > 0) {
       parts.push("Raum: " + appliedFilters.rooms.join(", "));
     }
-    if (appliedFilters.onlyRhythm14) {
-      parts.push("Nur 14-taegig");
-    }
     activeFiltersText.textContent = parts.length > 0 ? parts.join(" | ") : "Keine aktiven Filter";
   }
 
@@ -110,7 +104,6 @@ function setupStundenplan() {
     if (!filterForm) return;
     var lecturerBoxes = filterForm.querySelectorAll('input[name="lecturer"]');
     var roomBoxes = filterForm.querySelectorAll('input[name="room"]');
-    var rhythmBox = filterForm.querySelector('input[name="rhythm14"]');
 
     lecturerBoxes.forEach(function (box) {
       box.checked = draftFilters.lecturers.indexOf(box.value) > -1;
@@ -118,16 +111,12 @@ function setupStundenplan() {
     roomBoxes.forEach(function (box) {
       box.checked = draftFilters.rooms.indexOf(box.value) > -1;
     });
-    if (rhythmBox) {
-      rhythmBox.checked = draftFilters.onlyRhythm14;
-    }
   }
 
   function readDraftFromForm() {
     if (!filterForm) return;
     var lecturerBoxes = filterForm.querySelectorAll('input[name="lecturer"]');
     var roomBoxes = filterForm.querySelectorAll('input[name="room"]');
-    var rhythmBox = filterForm.querySelector('input[name="rhythm14"]');
 
     draftFilters.lecturers = Array.prototype.slice
       .call(lecturerBoxes)
@@ -146,8 +135,6 @@ function setupStundenplan() {
       .map(function (box) {
         return box.value;
       });
-
-    draftFilters.onlyRhythm14 = rhythmBox ? rhythmBox.checked : false;
   }
 
   function closeAllSheets() {
@@ -167,12 +154,6 @@ function setupStundenplan() {
   function renderCards() {
     var viewData = scheduleData[activeView];
     var courses = viewData.courses.slice();
-
-    if (appliedFilters.onlyRhythm14) {
-      courses = courses.filter(function (course) {
-        return (course.rhythm || "").indexOf("14-taegig") > -1;
-      });
-    }
 
     if (appliedFilters.lecturers.length > 0) {
       courses = courses.filter(function (course) {
@@ -286,8 +267,7 @@ function setupStundenplan() {
     resetFiltersButton.addEventListener("click", function () {
       draftFilters = {
         lecturers: [],
-        rooms: [],
-        onlyRhythm14: false
+        rooms: []
       };
       writeDraftToForm();
     });

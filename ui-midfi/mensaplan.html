@@ -10,12 +10,81 @@
     <div class="mobile-shell">
       <header class="app-bar">
         <h1>Mensaplan</h1>
-        <p>Platzhalter fuer naechsten Mid-Fi-Screen</p>
+        <p id="mensaDate">Heute · Mensa ID 6</p>
       </header>
+
       <main class="content">
-        <div class="notice">Dieser Bereich ist als Platzhalter verlinkt. Fokus des ersten Prototyps liegt auf Stundenplan.</div>
-        <section class="state error">Beispielzustand: Mensadaten konnten nicht geladen werden. [Neu laden]</section>
+        <div class="notice">
+          Mid-Fi Review: Fokus auf Inhalte, Filterlogik und Fehlerverhalten. Kein finales Design.
+        </div>
+
+        <section class="filter-summary" aria-label="Filterstatus">
+          <p id="activeMealFiltersText">Keine aktiven Filter</p>
+        </section>
+
+        <div class="row-actions">
+          <button id="openMealFilterSheet" class="button">Filter oeffnen</button>
+          <button id="toggleMensaError" class="button">Fehlerzustand testen</button>
+          <button id="toggleMensaEmpty" class="button">Leerzustand testen</button>
+        </div>
+
+        <section id="mealList" aria-label="Gerichte" aria-live="polite"></section>
+
+        <section id="mealEmptyState" class="empty" style="display: none" aria-label="Leerzustand">
+          Fuer heute sind keine passenden Gerichte verfuegbar.
+        </section>
+
+        <section id="mealErrorState" class="state error" style="display: none" aria-label="Fehlerzustand">
+          Mensadaten konnten nicht geladen werden.
+          <div class="row-actions">
+            <button id="retryMensaLoad" class="button">Neu laden</button>
+          </div>
+        </section>
+
+        <section class="state ok" aria-label="Hinweis">
+          Datenquelle: OpenMensa API (Mid-Fi simuliert).
+        </section>
       </main>
+
+      <div id="mealSheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+      <aside id="mealFilterSheet" class="detail-sheet filter-sheet" aria-label="Filterdialog Mensaplan">
+        <h2>Filter</h2>
+        <form id="mealFilterForm">
+          <fieldset class="filter-group">
+            <legend>Kategorien</legend>
+            <label><input type="checkbox" name="category" value="Fleisch" /> Fleisch</label>
+            <label><input type="checkbox" name="category" value="Vegetarisch" /> Vegetarisch</label>
+            <label><input type="checkbox" name="category" value="Vegan" /> Vegan</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Allergene ausblenden</legend>
+            <label><input type="checkbox" name="allergen" value="Gluten" /> Gluten</label>
+            <label><input type="checkbox" name="allergen" value="Milch" /> Milch</label>
+            <label><input type="checkbox" name="allergen" value="Nuesse" /> Nuesse</label>
+          </fieldset>
+        </form>
+        <div class="row-actions">
+          <button id="resetMealFilters" class="button" type="button">Zuruecksetzen</button>
+          <button id="applyMealFilters" class="button" type="button">Anwenden</button>
+          <button id="closeMealFilterSheet" class="button" type="button">Schliessen</button>
+        </div>
+      </aside>
+
+      <aside id="mealDetailSheet" class="detail-sheet" aria-label="Gerichtdetails">
+        <button id="closeMealDetail" class="close-button">Schliessen</button>
+        <h2 id="mealDetailTitle">Gericht</h2>
+        <dl>
+          <dt>Kategorie</dt>
+          <dd id="mealDetailCategory">-</dd>
+          <dt>Preis</dt>
+          <dd id="mealDetailPrice">-</dd>
+          <dt>Allergene</dt>
+          <dd id="mealDetailAllergens">-</dd>
+        </dl>
+      </aside>
+
       <nav class="bottom-nav" aria-label="Hauptnavigation">
         <a href="stundenplan.html">Stundenplan</a>
         <a href="mensaplan.html" class="active">Mensaplan</a>
@@ -23,5 +92,6 @@
         <a href="dozentenliste.html">Dozenten</a>
       </nav>
     </div>
+    <script src="app.js"></script>
   </body>
 </html>

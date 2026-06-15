@@ -19,7 +19,7 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 
 Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für den Stundenplan ist für die erste Abstimmung dieser Flow relevant:
 
-1. **Startseite / Stundenplan-Kachel** - Nutzer springt in den Stundenplan-Bereich.
+1. **Direkter Einstieg** - Die App öffnet im Stundenplan-Bereich.
 2. **Wochenansicht** - Die Kurse der aktuellen Woche erscheinen in einer klaren Liste oder Rasteransicht.
 3. **Tagesansicht** - Nutzer wechselt zwischen Wochen- und Tagesfokus.
 4. **Filter/Detailansicht** - Kursdetails, Dozent und Raum sind ohne Medienbruch erreichbar.

@@ -20,7 +20,7 @@ Nutzer können ihre Übungsaufgaben und Hausarbeiten zentral verwalten, Deadline
 
 Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschrieben. Für die Übungsaufgaben sollte die erste UI-Abstimmung diesen Flow prüfen:
 
-1. **Startseite / Aufgaben-Kachel** - Nutzer erkennt den Aufgabenbereich und offene Deadlines.
+1. **Wechsel aus dem Stundenplan** - Nutzer gelangt über die Tab-Navigation in die Übungsaufgaben.
 2. **Aufgabenliste** - Aufgaben sind nach Deadline sortiert und zeigen Status, Kurs und Priorität.
 3. **Detailansicht** - Nutzer öffnet eine Aufgabe für Beschreibung und weitere Informationen.
 4. **Bearbeiten/Anlegen** - Ein Formular oder Dialog ermöglicht das Erstellen und Ändern von Aufgaben.

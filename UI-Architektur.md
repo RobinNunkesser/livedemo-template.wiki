@@ -11,15 +11,19 @@ Diese Seite beschreibt die UI-Struktur von CampusFlow so, dass Stakeholder früh
 - Gemeinsame UI-Elemente werden über alle Features hinweg konsistent verwendet, damit Stakeholder dieselben Muster wiedererkennen.
 - Für die MVP-Abstimmung reichen textuelle Flows und einfache Skizzen; hochaufgelöste Mockups sind dafür nicht erforderlich.
 
+## Einstieg
+
+- Die App kann direkt im Bereich **Stundenplan** starten.
+- Eine separate Startseite ist für die MVP-Planung nicht erforderlich.
+- Bereich **Weitere Infos / Team intern** ist kein Nutzer-Screen, sondern nur für interne Wiki-Inhalte relevant.
+
 ## Seiten-Hierarchie
 
 ```mermaid
 flowchart TD
-    Home[Startseite] --> MP[Mensaplan]
-    Home --> SP[Stundenplan]
-    Home --> UA[Übungsaufgaben]
-    Home --> DL[Dozentenliste]
-    Home --> VP[Weitere Infos / Team intern]
+    SP[Stundenplan] --> MP[Mensaplan]
+    SP --> UA[Übungsaufgaben]
+    SP --> DL[Dozentenliste]
     MP --> MPD[Detail / Filter]
     SP --> SPD[Detail / Filter]
     UA --> UAD[Detail / Bearbeiten]
@@ -28,7 +32,7 @@ flowchart TD
 
 ## Gemeinsame Navigation
 
-- **Startseite:** Einstiegspunkt mit Schnellzugriff auf die vier Kernbereiche.
+- **Einstieg:** Der Stundenplan ist der erste sichtbare Bereich und dient als Startpunkt.
 - **Kernnavigation:** Die vier Feature-Bereiche sind gleichrangig und jederzeit erreichbar.
 - **Zurück-Verhalten:** Detailseiten kehren mit einem klaren Zurück-Pfad zur jeweiligen Liste zurück.
 - **Filterzustand:** Aktivierte Filter bleiben innerhalb eines Feature-Bereichs nachvollziehbar sichtbar.

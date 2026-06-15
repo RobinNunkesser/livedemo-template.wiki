@@ -1,0 +1,250 @@
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --text: #1f1f1f;
+  --muted: #616161;
+  --border: #d9d9d9;
+  --primary: #455a64;
+  --primary-strong: #263238;
+  --chip: #eceff1;
+  --chip-active: #cfd8dc;
+  --danger-bg: #fdecea;
+  --danger-text: #7f1d1d;
+  --ok-bg: #ecfdf3;
+  --ok-text: #065f46;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mobile-shell {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  position: relative;
+  padding-bottom: 72px;
+}
+
+.app-bar {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-bar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.app-bar p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.content {
+  padding: 12px;
+}
+
+.notice {
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.segment button,
+.chips button,
+.button,
+.close-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.segment button.active,
+.chips button.active {
+  background: var(--chip-active);
+  border-color: #b0bec5;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chips button {
+  background: var(--chip);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.card .meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--chip);
+  color: var(--primary-strong);
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.state {
+  border-radius: 12px;
+  border: 1px solid;
+  padding: 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.state.error {
+  background: var(--danger-bg);
+  border-color: #f3c7c0;
+  color: var(--danger-text);
+}
+
+.state.ok {
+  background: var(--ok-bg);
+  border-color: #b7e8c7;
+  color: var(--ok-text);
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 100%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  padding: 10px 6px;
+}
+
+.bottom-nav a.active {
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+
+.detail-sheet {
+  position: fixed;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 100%);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  padding: 12px;
+  max-height: 55vh;
+  overflow-y: auto;
+  display: none;
+}
+
+.detail-sheet.open {
+  display: block;
+}
+
+.detail-sheet h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.detail-sheet dl {
+  margin: 0;
+}
+
+.detail-sheet dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.detail-sheet dd {
+  margin: 2px 0 8px;
+}
+
+.link-list {
+  display: grid;
+  gap: 8px;
+}
+
+.link-list a {
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--surface);
+}

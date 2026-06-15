@@ -27,6 +27,7 @@
 
 - [UI-Architektur](UI-Architektur)
 - [UI-Mid-Fi mit HTML](UI-MidFi-HTML)
+- [Mid-Fi Prototyp starten](ui-midfi/index.html)
 
 ## Architektur
 

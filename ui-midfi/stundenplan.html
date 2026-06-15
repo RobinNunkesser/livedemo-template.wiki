@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFlow Mid-Fi - Stundenplan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="mobile-shell">
+      <header class="app-bar">
+        <h1>Stundenplan</h1>
+        <p>KW 24 · Mo 10.06. bis So 16.06.</p>
+      </header>
+
+      <main class="content">
+        <div class="notice">
+          Mid-Fi Review: Fokus auf Inhalte, Navigation und Interaktionen. Kein finales Design.
+        </div>
+
+        <section class="segment" aria-label="Ansicht wechseln">
+          <button class="active" data-view="week">Woche</button>
+          <button data-view="day">Tag</button>
+        </section>
+
+        <section class="chips" aria-label="Filter">
+          <button class="chip">Dozent</button>
+          <button class="chip">Raum</button>
+          <button class="chip">14-taegig</button>
+        </section>
+
+        <div class="row-actions">
+          <button id="toggleEmpty" class="button">Leerzustand testen</button>
+        </div>
+
+        <section id="courseList" aria-label="Kurse der Woche">
+          <article
+            class="card course-card"
+            data-name="Mathe 1"
+            data-time="Mo 08:00-09:30"
+            data-room="Raum 101"
+            data-lecturer="Dr. M."
+            data-rhythm="14-taegig, gKW"
+          >
+            <h2>Mathe 1</h2>
+            <div class="meta">Mo 08:00-09:30 · Raum 101 · Dr. M.</div>
+            <span class="badge">gKW</span>
+          </article>
+
+          <article
+            class="card course-card"
+            data-name="Programmieren"
+            data-time="Mo 10:00-11:30"
+            data-room="Raum 202"
+            data-lecturer="Prof. S."
+            data-rhythm="woechentlich"
+          >
+            <h2>Programmieren</h2>
+            <div class="meta">Mo 10:00-11:30 · Raum 202 · Prof. S.</div>
+          </article>
+
+          <article
+            class="card course-card"
+            data-name="Englisch"
+            data-time="Di 14:00-15:30"
+            data-room="Raum 303"
+            data-lecturer="Prof. J."
+            data-rhythm="14-taegig, uKW"
+          >
+            <h2>Englisch</h2>
+            <div class="meta">Di 14:00-15:30 · Raum 303 · Prof. J.</div>
+            <span class="badge">uKW</span>
+          </article>
+        </section>
+
+        <section id="emptyState" class="empty" style="display: none" aria-label="Leerzustand">
+          Fuer diesen Zeitraum sind keine Kurse eingetragen.
+        </section>
+
+        <section class="state ok" aria-label="Hinweis">
+          Datenquelle: lokale Stundenplandaten (MVP).
+        </section>
+      </main>
+
+      <aside id="detailSheet" class="detail-sheet" aria-label="Kursdetails">
+        <button id="closeDetail" class="close-button">Schliessen</button>
+        <h2 id="detailTitle">Kurs</h2>
+        <dl>
+          <dt>Zeit</dt>
+          <dd id="detailTime">-</dd>
+          <dt>Raum</dt>
+          <dd id="detailRoom">-</dd>
+          <dt>Dozent</dt>
+          <dd id="detailLecturer">-</dd>
+          <dt>Rhythmus</dt>
+          <dd id="detailRhythm">-</dd>
+        </dl>
+      </aside>
+
+      <nav class="bottom-nav" aria-label="Hauptnavigation">
+        <a href="stundenplan.html" class="active">Stundenplan</a>
+        <a href="mensaplan.html">Mensaplan</a>
+        <a href="uebungsaufgaben.html">Aufgaben</a>
+        <a href="dozentenliste.html">Dozenten</a>
+      </nav>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

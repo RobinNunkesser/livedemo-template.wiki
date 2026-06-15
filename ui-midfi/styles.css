@@ -104,6 +104,15 @@ body {
   color: var(--muted);
 }
 
+.text-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  margin: 6px 0 8px;
+}
+
 .segment button.active,
 .chips button.active {
   background: var(--chip-active);

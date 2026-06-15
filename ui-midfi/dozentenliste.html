@@ -10,15 +10,83 @@
     <div class="mobile-shell">
       <header class="app-bar">
         <h1>Dozentenliste</h1>
-        <p>Platzhalter fuer naechsten Mid-Fi-Screen</p>
+        <p id="lecturerRange">Fakultaet · Ansprechpartner</p>
       </header>
+
       <main class="content">
-        <div class="notice">Dieser Bereich ist als Platzhalter verlinkt. Fokus des ersten Prototyps liegt auf Stundenplan.</div>
-        <article class="card">
-          <h2>Prof. Dr. Schmidt</h2>
-          <div class="meta">Informatik · [E-Mail]</div>
-        </article>
+        <div class="notice">
+          Mid-Fi Review: Fokus auf Suche, Filterung und Kontaktfluss.
+        </div>
+
+        <section class="filter-summary" aria-label="Suche und Filter">
+          <label for="lecturerSearch" class="meta">Suche</label>
+          <input id="lecturerSearch" class="text-input" type="text" placeholder="Name eingeben" />
+          <p id="activeLecturerFiltersText">Keine aktiven Filter</p>
+        </section>
+
+        <div class="row-actions">
+          <button id="openLecturerFilterSheet" class="button">Filter oeffnen</button>
+          <button id="toggleLecturerPartial" class="button">Teilzustand testen</button>
+          <button id="toggleLecturerEmpty" class="button">Leerzustand testen</button>
+        </div>
+
+        <section id="lecturerList" aria-label="Dozentenliste" aria-live="polite"></section>
+
+        <section id="lecturerEmptyState" class="empty" style="display: none" aria-label="Leerzustand">
+          Keine Dozenten fuer die aktuelle Suche oder Filter gefunden.
+        </section>
+
+        <section id="lecturerPartialState" class="state ok" style="display: none" aria-label="Teilzustand">
+          Teilweise unvollstaendige Daten: Einige Sprechstunden sind nicht gepflegt.
+        </section>
       </main>
+
+      <div id="lecturerSheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+      <aside id="lecturerFilterSheet" class="detail-sheet filter-sheet" aria-label="Filterdialog Dozentenliste">
+        <h2>Filter</h2>
+        <form id="lecturerFilterForm">
+          <fieldset class="filter-group">
+            <legend>Fachbereich</legend>
+            <label><input type="checkbox" name="department" value="Informatik" /> Informatik</label>
+            <label><input type="checkbox" name="department" value="Mathematik" /> Mathematik</label>
+            <label><input type="checkbox" name="department" value="Sprachen" /> Sprachen</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Kursbezug</legend>
+            <label><input type="checkbox" name="course" value="Programmieren" /> Programmieren</label>
+            <label><input type="checkbox" name="course" value="Mathe 1" /> Mathe 1</label>
+            <label><input type="checkbox" name="course" value="Englisch" /> Englisch</label>
+          </fieldset>
+        </form>
+        <div class="row-actions">
+          <button id="resetLecturerFilters" class="button" type="button">Zuruecksetzen</button>
+          <button id="applyLecturerFilters" class="button" type="button">Anwenden</button>
+          <button id="closeLecturerFilterSheet" class="button" type="button">Schliessen</button>
+        </div>
+      </aside>
+
+      <aside id="lecturerDetailSheet" class="detail-sheet" aria-label="Dozentendetails">
+        <button id="closeLecturerDetail" class="close-button">Schliessen</button>
+        <h2 id="lecturerDetailName">Dozent</h2>
+        <dl>
+          <dt>Fachbereich</dt>
+          <dd id="lecturerDetailDepartment">-</dd>
+          <dt>E-Mail</dt>
+          <dd id="lecturerDetailEmail">-</dd>
+          <dt>Sprechstunden</dt>
+          <dd id="lecturerDetailOfficeHours">-</dd>
+          <dt>Buero</dt>
+          <dd id="lecturerDetailOffice">-</dd>
+          <dt>Kurse</dt>
+          <dd id="lecturerDetailCourses">-</dd>
+        </dl>
+        <div class="row-actions">
+          <button id="contactLecturerButton" class="button" type="button">E-Mail kontaktieren</button>
+        </div>
+      </aside>
+
       <nav class="bottom-nav" aria-label="Hauptnavigation">
         <a href="stundenplan.html">Stundenplan</a>
         <a href="mensaplan.html">Mensaplan</a>
@@ -26,5 +94,6 @@
         <a href="dozentenliste.html" class="active">Dozenten</a>
       </nav>
     </div>
+    <script src="app.js"></script>
   </body>
 </html>

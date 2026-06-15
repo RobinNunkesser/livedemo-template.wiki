@@ -1051,8 +1051,315 @@ function setupUebungsaufgaben() {
   renderTasks();
 }
 
+function setupDozentenliste() {
+  var lecturerList = document.getElementById("lecturerList");
+  var lecturerSearch = document.getElementById("lecturerSearch");
+  var activeLecturerFiltersText = document.getElementById("activeLecturerFiltersText");
+  var lecturerEmptyState = document.getElementById("lecturerEmptyState");
+  var lecturerPartialState = document.getElementById("lecturerPartialState");
+  var openLecturerFilterSheetButton = document.getElementById("openLecturerFilterSheet");
+  var closeLecturerFilterSheetButton = document.getElementById("closeLecturerFilterSheet");
+  var applyLecturerFiltersButton = document.getElementById("applyLecturerFilters");
+  var resetLecturerFiltersButton = document.getElementById("resetLecturerFilters");
+  var lecturerFilterForm = document.getElementById("lecturerFilterForm");
+  var lecturerFilterSheet = document.getElementById("lecturerFilterSheet");
+  var lecturerDetailSheet = document.getElementById("lecturerDetailSheet");
+  var closeLecturerDetailButton = document.getElementById("closeLecturerDetail");
+  var lecturerSheetBackdrop = document.getElementById("lecturerSheetBackdrop");
+  var toggleLecturerPartialButton = document.getElementById("toggleLecturerPartial");
+  var toggleLecturerEmptyButton = document.getElementById("toggleLecturerEmpty");
+  var lecturerDetailName = document.getElementById("lecturerDetailName");
+  var lecturerDetailDepartment = document.getElementById("lecturerDetailDepartment");
+  var lecturerDetailEmail = document.getElementById("lecturerDetailEmail");
+  var lecturerDetailOfficeHours = document.getElementById("lecturerDetailOfficeHours");
+  var lecturerDetailOffice = document.getElementById("lecturerDetailOffice");
+  var lecturerDetailCourses = document.getElementById("lecturerDetailCourses");
+  var contactLecturerButton = document.getElementById("contactLecturerButton");
+
+  if (!lecturerList) return;
+
+  var lecturers = [
+    {
+      id: "l1",
+      name: "Prof. Dr. Schmidt",
+      department: "Informatik",
+      email: "schmidt@uni.de",
+      officeHours: "Mo 10-12",
+      office: "Raum 201",
+      courses: ["Programmieren"]
+    },
+    {
+      id: "l2",
+      name: "Dr. Mueller",
+      department: "Mathematik",
+      email: "mueller@uni.de",
+      officeHours: "Di 09-11",
+      office: "Raum 305",
+      courses: ["Mathe 1"]
+    },
+    {
+      id: "l3",
+      name: "Prof. Jones",
+      department: "Sprachen",
+      email: "jones@uni.de",
+      officeHours: "nicht gepflegt",
+      office: "Raum 120",
+      courses: ["Englisch"]
+    }
+  ];
+
+  var appliedLecturerFilters = {
+    departments: [],
+    courses: []
+  };
+  var draftLecturerFilters = {
+    departments: [],
+    courses: []
+  };
+  var selectedLecturerId = null;
+  var forceLecturerEmpty = false;
+  var forceLecturerPartial = false;
+
+  function cloneLecturerFilters(source) {
+    return {
+      departments: source.departments.slice(),
+      courses: source.courses.slice()
+    };
+  }
+
+  function closeLecturerSheets() {
+    lecturerFilterSheet.classList.remove("open");
+    lecturerDetailSheet.classList.remove("open");
+    lecturerSheetBackdrop.classList.remove("open");
+  }
+
+  function getLecturerById(id) {
+    return lecturers.find(function (lecturer) {
+      return lecturer.id === id;
+    });
+  }
+
+  function updateLecturerFilterSummary() {
+    var parts = [];
+    if (appliedLecturerFilters.departments.length > 0) {
+      parts.push("Fachbereich: " + appliedLecturerFilters.departments.join(", "));
+    }
+    if (appliedLecturerFilters.courses.length > 0) {
+      parts.push("Kurs: " + appliedLecturerFilters.courses.join(", "));
+    }
+    activeLecturerFiltersText.textContent = parts.length > 0 ? parts.join(" | ") : "Keine aktiven Filter";
+  }
+
+  function writeLecturerDraftToForm() {
+    if (!lecturerFilterForm) return;
+    var departmentBoxes = lecturerFilterForm.querySelectorAll('input[name="department"]');
+    var courseBoxes = lecturerFilterForm.querySelectorAll('input[name="course"]');
+
+    departmentBoxes.forEach(function (box) {
+      box.checked = draftLecturerFilters.departments.indexOf(box.value) > -1;
+    });
+    courseBoxes.forEach(function (box) {
+      box.checked = draftLecturerFilters.courses.indexOf(box.value) > -1;
+    });
+  }
+
+  function readLecturerDraftFromForm() {
+    if (!lecturerFilterForm) return;
+    var departmentBoxes = lecturerFilterForm.querySelectorAll('input[name="department"]');
+    var courseBoxes = lecturerFilterForm.querySelectorAll('input[name="course"]');
+
+    draftLecturerFilters.departments = Array.prototype.slice
+      .call(departmentBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+
+    draftLecturerFilters.courses = Array.prototype.slice
+      .call(courseBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+  }
+
+  function openLecturerFilterSheet() {
+    draftLecturerFilters = cloneLecturerFilters(appliedLecturerFilters);
+    writeLecturerDraftToForm();
+    lecturerDetailSheet.classList.remove("open");
+    lecturerFilterSheet.classList.add("open");
+    lecturerSheetBackdrop.classList.add("open");
+  }
+
+  function openLecturerDetail(lecturerId) {
+    var lecturer = getLecturerById(lecturerId);
+    if (!lecturer) return;
+    selectedLecturerId = lecturerId;
+    lecturerDetailName.textContent = lecturer.name;
+    lecturerDetailDepartment.textContent = lecturer.department;
+    lecturerDetailEmail.textContent = lecturer.email;
+    lecturerDetailOfficeHours.textContent = lecturer.officeHours;
+    lecturerDetailOffice.textContent = lecturer.office;
+    lecturerDetailCourses.textContent = lecturer.courses.join(", ");
+    lecturerFilterSheet.classList.remove("open");
+    lecturerDetailSheet.classList.add("open");
+    lecturerSheetBackdrop.classList.add("open");
+  }
+
+  function renderLecturers() {
+    lecturerList.innerHTML = "";
+    var searchText = (lecturerSearch.value || "").trim().toLowerCase();
+    var filtered = lecturers.slice();
+
+    if (searchText.length > 0) {
+      filtered = filtered.filter(function (lecturer) {
+        return lecturer.name.toLowerCase().indexOf(searchText) > -1;
+      });
+    }
+
+    if (appliedLecturerFilters.departments.length > 0) {
+      filtered = filtered.filter(function (lecturer) {
+        return appliedLecturerFilters.departments.indexOf(lecturer.department) > -1;
+      });
+    }
+
+    if (appliedLecturerFilters.courses.length > 0) {
+      filtered = filtered.filter(function (lecturer) {
+        return lecturer.courses.some(function (course) {
+          return appliedLecturerFilters.courses.indexOf(course) > -1;
+        });
+      });
+    }
+
+    if (forceLecturerEmpty) {
+      filtered = [];
+    }
+
+    if (filtered.length === 0) {
+      lecturerList.style.display = "none";
+      lecturerEmptyState.style.display = "block";
+    } else {
+      lecturerList.style.display = "block";
+      lecturerEmptyState.style.display = "none";
+    }
+
+    lecturerPartialState.style.display = forceLecturerPartial ? "block" : "none";
+
+    filtered.forEach(function (lecturer) {
+      var card = document.createElement("article");
+      card.className = "card lecturer-card";
+      card.dataset.id = lecturer.id;
+
+      var title = document.createElement("h2");
+      title.textContent = lecturer.name;
+      card.appendChild(title);
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = lecturer.department + " · " + lecturer.email;
+      card.appendChild(meta);
+
+      var tag = document.createElement("span");
+      tag.className = "badge";
+      tag.textContent = "Kurse: " + lecturer.courses.join(", ");
+      card.appendChild(tag);
+
+      lecturerList.appendChild(card);
+    });
+  }
+
+  lecturerList.addEventListener("click", function (event) {
+    var card = event.target.closest(".lecturer-card");
+    if (!card) return;
+    openLecturerDetail(card.dataset.id);
+  });
+
+  if (lecturerSearch) {
+    lecturerSearch.addEventListener("input", function () {
+      renderLecturers();
+    });
+  }
+
+  if (openLecturerFilterSheetButton) {
+    openLecturerFilterSheetButton.addEventListener("click", function () {
+      openLecturerFilterSheet();
+    });
+  }
+
+  if (closeLecturerFilterSheetButton) {
+    closeLecturerFilterSheetButton.addEventListener("click", function () {
+      closeLecturerSheets();
+    });
+  }
+
+  if (applyLecturerFiltersButton) {
+    applyLecturerFiltersButton.addEventListener("click", function () {
+      readLecturerDraftFromForm();
+      appliedLecturerFilters = cloneLecturerFilters(draftLecturerFilters);
+      updateLecturerFilterSummary();
+      forceLecturerEmpty = false;
+      renderLecturers();
+      closeLecturerSheets();
+    });
+  }
+
+  if (resetLecturerFiltersButton) {
+    resetLecturerFiltersButton.addEventListener("click", function () {
+      draftLecturerFilters = {
+        departments: [],
+        courses: []
+      };
+      writeLecturerDraftToForm();
+    });
+  }
+
+  if (lecturerSheetBackdrop) {
+    lecturerSheetBackdrop.addEventListener("click", function () {
+      closeLecturerSheets();
+    });
+  }
+
+  if (closeLecturerDetailButton) {
+    closeLecturerDetailButton.addEventListener("click", function () {
+      lecturerDetailSheet.classList.remove("open");
+      lecturerSheetBackdrop.classList.remove("open");
+    });
+  }
+
+  if (toggleLecturerPartialButton) {
+    toggleLecturerPartialButton.addEventListener("click", function () {
+      forceLecturerPartial = !forceLecturerPartial;
+      renderLecturers();
+    });
+  }
+
+  if (toggleLecturerEmptyButton) {
+    toggleLecturerEmptyButton.addEventListener("click", function () {
+      forceLecturerEmpty = !forceLecturerEmpty;
+      renderLecturers();
+    });
+  }
+
+  if (contactLecturerButton) {
+    contactLecturerButton.addEventListener("click", function () {
+      if (!selectedLecturerId) return;
+      var lecturer = getLecturerById(selectedLecturerId);
+      if (!lecturer) return;
+      alert("Kontakt wird vorbereitet: " + lecturer.email);
+    });
+  }
+
+  updateLecturerFilterSummary();
+  renderLecturers();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   setupStundenplan();
   setupMensaplan();
   setupUebungsaufgaben();
+  setupDozentenliste();
 });

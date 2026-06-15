@@ -44,11 +44,32 @@ ui-midfi/
 
 ### 2. `stundenplan.html`
 
-- Wochenansicht als Standard.
-- Umschalter zwischen Woche und Tag.
-- Kurskarte mit Name, Zeit, Raum, Dozent.
-- Detail-Overlay oder Detailbereich für einen Kurs.
-- Leerzustand für „keine Kurse“.
+- **Ziel:** Der Stundenplan ist der erste und wichtigste Review-Screen.
+- **Startzustand:** Wochenansicht als Standard, direkt nach dem Öffnen sichtbar.
+- **Aufbau:**
+    - Top-App-Bar mit Titel und optionalem Datumsbereich
+    - Umschalter zwischen Woche und Tag
+    - Aktive Filter als Chips
+    - Vertikale Liste von Kurskarten
+    - Bottom-Bar mit den vier Hauptbereichen
+- **Kurskarte:**
+    - Kursname
+    - Uhrzeit
+    - Raum
+    - Dozent
+    - Kennzeichnung für 14-tägige Kurse (gKW/uKW)
+- **Detailansicht:**
+    - Öffnet als Bottom-Sheet oder als eigene Detailseite
+    - Enthält Kursname, Zeit, Raum, Dozent, Rhythmus und optionale Hinweise
+- **Zustände:**
+    - Leerzustand für „keine Kurse“
+    - Fehlerzustand bei fehlenden Daten
+    - Fokus-/Aktivzustand für ausgewählte Kurse
+- **Interaktionen:**
+    - Wechsel zwischen Woche und Tag
+    - Tippen auf Kurskarte öffnet Details
+    - Filter werden ein- und ausgeschaltet
+    - Zurück zur Listenansicht ohne Kontextverlust
 
 ### 3. `mensaplan.html`
 
@@ -104,6 +125,10 @@ Nicht verwendet werden soll ein kompletter „finaler“ Material-Look. Der Prot
 3. Sind Filter, Detailansichten und Leerzustände ausreichend auffindbar?
 4. Ist der mobile Einstieg logisch genug?
 5. Gibt es Layout-Fragen, bevor wir in Hi-Fi gehen?
+
+## Konkreter Startscreen
+
+Für den ersten HTML-Mid-Fi-Prototyp sollte nur `stundenplan.html` gebaut werden. Die anderen Bereiche werden zunächst als einfache Navigationseinträge oder Platzhalter angelegt, damit der Review-Fokus auf einem Flow bleibt.
 
 ## Nächster Schritt
 

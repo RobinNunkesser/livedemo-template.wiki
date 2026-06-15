@@ -203,6 +203,7 @@ Für den ersten HTML-Mid-Fi-Prototyp sollte nur `stundenplan.html` gebaut werden
 Aktueller Stand: Der Wechsel zwischen Wochen- und Tagesansicht ist im HTML-Prototyp bereits umgesetzt und rendert unterschiedliche Kursdaten.
 Aktueller Stand: Die Filterung im Stundenplan ist als eigener Bottom-Sheet-Dialog mit Anwenden und Zuruecksetzen umgesetzt (Dozent und Raum).
 Aktueller Stand: Mensaplan ist als zweiter aktiver Mid-Fi-Screen umgesetzt (Gerichtsliste, Filterdialog fuer Kategorie/Allergene, Fehler- und Leerzustand, Detail-Sheet).
+Aktueller Stand: Uebungsaufgaben ist als dritter aktiver Mid-Fi-Screen umgesetzt (Aufgabenliste, Statuswechsel, Filterdialog fuer Kurs/Prioritaet/Status, Detail- und Editor-Sheet, Fehler- und Leerzustand).
 
 ## Nächster Schritt
 

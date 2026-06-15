@@ -10,15 +10,121 @@
     <div class="mobile-shell">
       <header class="app-bar">
         <h1>Uebungsaufgaben</h1>
-        <p>Platzhalter fuer naechsten Mid-Fi-Screen</p>
+        <p id="tasksRange">Aktuell · sortiert nach Deadline</p>
       </header>
+
       <main class="content">
-        <div class="notice">Dieser Bereich ist als Platzhalter verlinkt. Fokus des ersten Prototyps liegt auf Stundenplan.</div>
-        <article class="card">
-          <h2>[ ] Beispielaufgabe</h2>
-          <div class="meta">24.05. · Kurs A · hoch</div>
-        </article>
+        <div class="notice">
+          Mid-Fi Review: Fokus auf Aufgaben-Flow, Statuswechsel, Filterung und Bearbeiten.
+        </div>
+
+        <section class="filter-summary" aria-label="Filterstatus">
+          <p id="activeTaskFiltersText">Keine aktiven Filter</p>
+        </section>
+
+        <div class="row-actions">
+          <button id="openTaskFilterSheet" class="button">Filter oeffnen</button>
+          <button id="openTaskEditorNew" class="button">Neue Aufgabe</button>
+          <button id="toggleTaskEmpty" class="button">Leerzustand testen</button>
+          <button id="toggleTaskError" class="button">Fehlerzustand testen</button>
+        </div>
+
+        <section id="taskList" aria-label="Aufgabenliste" aria-live="polite"></section>
+
+        <section id="taskEmptyState" class="empty" style="display: none" aria-label="Leerzustand">
+          Keine Aufgaben fuer den aktuellen Filter vorhanden.
+        </section>
+
+        <section id="taskErrorState" class="state error" style="display: none" aria-label="Fehlerzustand">
+          Aufgaben konnten nicht geladen werden.
+          <div class="row-actions">
+            <button id="retryTaskLoad" class="button">Neu laden</button>
+          </div>
+        </section>
+
+        <section class="state ok" aria-label="Hinweis">
+          Datenquelle: lokale SQLite-Aufgaben (Mid-Fi simuliert).
+        </section>
       </main>
+
+      <div id="taskSheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+      <aside id="taskFilterSheet" class="detail-sheet filter-sheet" aria-label="Filterdialog Aufgaben">
+        <h2>Filter</h2>
+        <form id="taskFilterForm">
+          <fieldset class="filter-group">
+            <legend>Kurs</legend>
+            <label><input type="checkbox" name="course" value="Mathe 1" /> Mathe 1</label>
+            <label><input type="checkbox" name="course" value="Programmieren" /> Programmieren</label>
+            <label><input type="checkbox" name="course" value="Englisch" /> Englisch</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Prioritaet</legend>
+            <label><input type="checkbox" name="priority" value="hoch" /> hoch</label>
+            <label><input type="checkbox" name="priority" value="normal" /> normal</label>
+            <label><input type="checkbox" name="priority" value="niedrig" /> niedrig</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Status</legend>
+            <label><input type="checkbox" name="status" value="offen" /> offen</label>
+            <label><input type="checkbox" name="status" value="erledigt" /> erledigt</label>
+          </fieldset>
+        </form>
+        <div class="row-actions">
+          <button id="resetTaskFilters" class="button" type="button">Zuruecksetzen</button>
+          <button id="applyTaskFilters" class="button" type="button">Anwenden</button>
+          <button id="closeTaskFilterSheet" class="button" type="button">Schliessen</button>
+        </div>
+      </aside>
+
+      <aside id="taskDetailSheet" class="detail-sheet" aria-label="Aufgabendetails">
+        <button id="closeTaskDetail" class="close-button">Schliessen</button>
+        <h2 id="taskDetailTitle">Aufgabe</h2>
+        <dl>
+          <dt>Kurs</dt>
+          <dd id="taskDetailCourse">-</dd>
+          <dt>Deadline</dt>
+          <dd id="taskDetailDeadline">-</dd>
+          <dt>Prioritaet</dt>
+          <dd id="taskDetailPriority">-</dd>
+          <dt>Status</dt>
+          <dd id="taskDetailStatus">-</dd>
+          <dt>Beschreibung</dt>
+          <dd id="taskDetailDescription">-</dd>
+        </dl>
+        <div class="row-actions">
+          <button id="openTaskEditorFromDetail" class="button" type="button">Bearbeiten</button>
+          <button id="markTaskDoneFromDetail" class="button" type="button">Als erledigt</button>
+        </div>
+      </aside>
+
+      <aside id="taskEditorSheet" class="detail-sheet filter-sheet" aria-label="Aufgabe bearbeiten">
+        <h2 id="taskEditorTitle">Aufgabe bearbeiten</h2>
+        <form id="taskEditorForm">
+          <fieldset class="filter-group">
+            <legend>Stammdaten</legend>
+            <label>Titel <input id="taskEditorName" type="text" /></label>
+            <label>Kurs <input id="taskEditorCourse" type="text" /></label>
+            <label>Deadline <input id="taskEditorDeadline" type="text" /></label>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Status und Prioritaet</legend>
+            <label>Prioritaet <input id="taskEditorPriority" type="text" /></label>
+            <label>Status <input id="taskEditorStatus" type="text" /></label>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Beschreibung</legend>
+            <label><textarea id="taskEditorDescription" rows="3"></textarea></label>
+          </fieldset>
+        </form>
+        <div class="row-actions">
+          <button id="saveTaskEditor" class="button" type="button">Speichern</button>
+          <button id="closeTaskEditor" class="button" type="button">Abbrechen</button>
+        </div>
+      </aside>
+
       <nav class="bottom-nav" aria-label="Hauptnavigation">
         <a href="stundenplan.html">Stundenplan</a>
         <a href="mensaplan.html">Mensaplan</a>
@@ -26,5 +132,6 @@
         <a href="dozentenliste.html">Dozenten</a>
       </nav>
     </div>
+    <script src="app.js"></script>
   </body>
 </html>

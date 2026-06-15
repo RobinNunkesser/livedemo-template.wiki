@@ -149,6 +149,56 @@ body {
   margin-top: 4px;
 }
 
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-toggle {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-done .task-toggle {
+  background: #d1fae5;
+  border-color: #86efac;
+}
+
+.task-done h2 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-meta-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.task-meta-tags .badge {
+  margin-top: 0;
+}
+
+.filter-sheet input[type="text"],
+.filter-sheet textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 4px;
+  font: inherit;
+}
+
 .badge {
   display: inline-block;
   margin-top: 8px;

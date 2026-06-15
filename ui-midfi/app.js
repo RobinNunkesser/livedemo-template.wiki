@@ -577,7 +577,482 @@ function setupMensaplan() {
   renderMeals();
 }
 
+function setupUebungsaufgaben() {
+  var taskList = document.getElementById("taskList");
+  var taskEmptyState = document.getElementById("taskEmptyState");
+  var taskErrorState = document.getElementById("taskErrorState");
+  var activeTaskFiltersText = document.getElementById("activeTaskFiltersText");
+  var openTaskFilterSheetButton = document.getElementById("openTaskFilterSheet");
+  var closeTaskFilterSheetButton = document.getElementById("closeTaskFilterSheet");
+  var applyTaskFiltersButton = document.getElementById("applyTaskFilters");
+  var resetTaskFiltersButton = document.getElementById("resetTaskFilters");
+  var taskFilterForm = document.getElementById("taskFilterForm");
+  var taskSheetBackdrop = document.getElementById("taskSheetBackdrop");
+  var taskFilterSheet = document.getElementById("taskFilterSheet");
+  var taskDetailSheet = document.getElementById("taskDetailSheet");
+  var taskEditorSheet = document.getElementById("taskEditorSheet");
+  var closeTaskDetailButton = document.getElementById("closeTaskDetail");
+  var openTaskEditorFromDetailButton = document.getElementById("openTaskEditorFromDetail");
+  var markTaskDoneFromDetailButton = document.getElementById("markTaskDoneFromDetail");
+  var openTaskEditorNewButton = document.getElementById("openTaskEditorNew");
+  var saveTaskEditorButton = document.getElementById("saveTaskEditor");
+  var closeTaskEditorButton = document.getElementById("closeTaskEditor");
+  var toggleTaskEmptyButton = document.getElementById("toggleTaskEmpty");
+  var toggleTaskErrorButton = document.getElementById("toggleTaskError");
+  var retryTaskLoadButton = document.getElementById("retryTaskLoad");
+  var taskDetailTitle = document.getElementById("taskDetailTitle");
+  var taskDetailCourse = document.getElementById("taskDetailCourse");
+  var taskDetailDeadline = document.getElementById("taskDetailDeadline");
+  var taskDetailPriority = document.getElementById("taskDetailPriority");
+  var taskDetailStatus = document.getElementById("taskDetailStatus");
+  var taskDetailDescription = document.getElementById("taskDetailDescription");
+  var taskEditorTitle = document.getElementById("taskEditorTitle");
+  var taskEditorName = document.getElementById("taskEditorName");
+  var taskEditorCourse = document.getElementById("taskEditorCourse");
+  var taskEditorDeadline = document.getElementById("taskEditorDeadline");
+  var taskEditorPriority = document.getElementById("taskEditorPriority");
+  var taskEditorStatus = document.getElementById("taskEditorStatus");
+  var taskEditorDescription = document.getElementById("taskEditorDescription");
+
+  if (!taskList) return;
+
+  var tasks = [
+    {
+      id: "t1",
+      name: "Mathe Blatt 3",
+      course: "Mathe 1",
+      deadline: "24.06.",
+      priority: "hoch",
+      status: "offen",
+      description: "Aufgaben 1 bis 10 bearbeiten."
+    },
+    {
+      id: "t2",
+      name: "Programmieraufgabe 2",
+      course: "Programmieren",
+      deadline: "22.06.",
+      priority: "normal",
+      status: "offen",
+      description: "Repository vorbereiten und Unit-Test schreiben."
+    },
+    {
+      id: "t3",
+      name: "Vocabulary Sheet",
+      course: "Englisch",
+      deadline: "20.06.",
+      priority: "niedrig",
+      status: "erledigt",
+      description: "Liste lernen und Uebung machen."
+    }
+  ];
+
+  var appliedTaskFilters = {
+    courses: [],
+    priorities: [],
+    statuses: []
+  };
+  var draftTaskFilters = {
+    courses: [],
+    priorities: [],
+    statuses: []
+  };
+  var selectedTaskId = null;
+  var editorTaskId = null;
+  var forceTaskEmpty = false;
+  var forceTaskError = false;
+
+  function cloneTaskFilters(source) {
+    return {
+      courses: source.courses.slice(),
+      priorities: source.priorities.slice(),
+      statuses: source.statuses.slice()
+    };
+  }
+
+  function closeTaskSheets() {
+    taskFilterSheet.classList.remove("open");
+    taskDetailSheet.classList.remove("open");
+    taskEditorSheet.classList.remove("open");
+    taskSheetBackdrop.classList.remove("open");
+  }
+
+  function getTaskById(id) {
+    return tasks.find(function (task) {
+      return task.id === id;
+    });
+  }
+
+  function updateTaskFilterSummary() {
+    var parts = [];
+    if (appliedTaskFilters.courses.length > 0) {
+      parts.push("Kurs: " + appliedTaskFilters.courses.join(", "));
+    }
+    if (appliedTaskFilters.priorities.length > 0) {
+      parts.push("Prioritaet: " + appliedTaskFilters.priorities.join(", "));
+    }
+    if (appliedTaskFilters.statuses.length > 0) {
+      parts.push("Status: " + appliedTaskFilters.statuses.join(", "));
+    }
+    activeTaskFiltersText.textContent = parts.length > 0 ? parts.join(" | ") : "Keine aktiven Filter";
+  }
+
+  function writeTaskDraftToForm() {
+    if (!taskFilterForm) return;
+    var courseBoxes = taskFilterForm.querySelectorAll('input[name="course"]');
+    var priorityBoxes = taskFilterForm.querySelectorAll('input[name="priority"]');
+    var statusBoxes = taskFilterForm.querySelectorAll('input[name="status"]');
+
+    courseBoxes.forEach(function (box) {
+      box.checked = draftTaskFilters.courses.indexOf(box.value) > -1;
+    });
+    priorityBoxes.forEach(function (box) {
+      box.checked = draftTaskFilters.priorities.indexOf(box.value) > -1;
+    });
+    statusBoxes.forEach(function (box) {
+      box.checked = draftTaskFilters.statuses.indexOf(box.value) > -1;
+    });
+  }
+
+  function readTaskDraftFromForm() {
+    if (!taskFilterForm) return;
+    var courseBoxes = taskFilterForm.querySelectorAll('input[name="course"]');
+    var priorityBoxes = taskFilterForm.querySelectorAll('input[name="priority"]');
+    var statusBoxes = taskFilterForm.querySelectorAll('input[name="status"]');
+
+    draftTaskFilters.courses = Array.prototype.slice
+      .call(courseBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+
+    draftTaskFilters.priorities = Array.prototype.slice
+      .call(priorityBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+
+    draftTaskFilters.statuses = Array.prototype.slice
+      .call(statusBoxes)
+      .filter(function (box) {
+        return box.checked;
+      })
+      .map(function (box) {
+        return box.value;
+      });
+  }
+
+  function openTaskFilterSheet() {
+    draftTaskFilters = cloneTaskFilters(appliedTaskFilters);
+    writeTaskDraftToForm();
+    taskFilterSheet.classList.add("open");
+    taskDetailSheet.classList.remove("open");
+    taskEditorSheet.classList.remove("open");
+    taskSheetBackdrop.classList.add("open");
+  }
+
+  function openTaskDetail(taskId) {
+    var task = getTaskById(taskId);
+    if (!task) return;
+    selectedTaskId = taskId;
+    taskDetailTitle.textContent = task.name;
+    taskDetailCourse.textContent = task.course;
+    taskDetailDeadline.textContent = task.deadline;
+    taskDetailPriority.textContent = task.priority;
+    taskDetailStatus.textContent = task.status;
+    taskDetailDescription.textContent = task.description;
+    taskFilterSheet.classList.remove("open");
+    taskEditorSheet.classList.remove("open");
+    taskDetailSheet.classList.add("open");
+    taskSheetBackdrop.classList.add("open");
+  }
+
+  function openTaskEditor(taskId) {
+    var task = taskId ? getTaskById(taskId) : null;
+    editorTaskId = task ? task.id : null;
+
+    if (task) {
+      taskEditorTitle.textContent = "Aufgabe bearbeiten";
+      taskEditorName.value = task.name;
+      taskEditorCourse.value = task.course;
+      taskEditorDeadline.value = task.deadline;
+      taskEditorPriority.value = task.priority;
+      taskEditorStatus.value = task.status;
+      taskEditorDescription.value = task.description;
+    } else {
+      taskEditorTitle.textContent = "Neue Aufgabe";
+      taskEditorName.value = "";
+      taskEditorCourse.value = "";
+      taskEditorDeadline.value = "";
+      taskEditorPriority.value = "normal";
+      taskEditorStatus.value = "offen";
+      taskEditorDescription.value = "";
+    }
+
+    taskDetailSheet.classList.remove("open");
+    taskFilterSheet.classList.remove("open");
+    taskEditorSheet.classList.add("open");
+    taskSheetBackdrop.classList.add("open");
+  }
+
+  function renderTasks() {
+    taskList.innerHTML = "";
+
+    if (forceTaskError) {
+      taskErrorState.style.display = "block";
+      taskList.style.display = "none";
+      taskEmptyState.style.display = "none";
+      return;
+    }
+
+    taskErrorState.style.display = "none";
+
+    var filtered = tasks.slice();
+    filtered.sort(function (a, b) {
+      return a.deadline.localeCompare(b.deadline);
+    });
+
+    if (appliedTaskFilters.courses.length > 0) {
+      filtered = filtered.filter(function (task) {
+        return appliedTaskFilters.courses.indexOf(task.course) > -1;
+      });
+    }
+
+    if (appliedTaskFilters.priorities.length > 0) {
+      filtered = filtered.filter(function (task) {
+        return appliedTaskFilters.priorities.indexOf(task.priority) > -1;
+      });
+    }
+
+    if (appliedTaskFilters.statuses.length > 0) {
+      filtered = filtered.filter(function (task) {
+        return appliedTaskFilters.statuses.indexOf(task.status) > -1;
+      });
+    }
+
+    if (forceTaskEmpty) {
+      filtered = [];
+    }
+
+    if (filtered.length === 0) {
+      taskList.style.display = "none";
+      taskEmptyState.style.display = "block";
+      return;
+    }
+
+    taskList.style.display = "block";
+    taskEmptyState.style.display = "none";
+
+    filtered.forEach(function (task) {
+      var card = document.createElement("article");
+      card.className = "card task-card" + (task.status === "erledigt" ? " task-done" : "");
+      card.dataset.id = task.id;
+
+      var row = document.createElement("div");
+      row.className = "task-row";
+
+      var toggle = document.createElement("button");
+      toggle.className = "task-toggle";
+      toggle.type = "button";
+      toggle.dataset.action = "toggle";
+      toggle.textContent = task.status === "erledigt" ? "✓" : "";
+
+      var content = document.createElement("div");
+      content.className = "task-content";
+
+      var title = document.createElement("h2");
+      title.textContent = task.name;
+      content.appendChild(title);
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = task.deadline + " · " + task.course;
+      content.appendChild(meta);
+
+      var tags = document.createElement("div");
+      tags.className = "task-meta-tags";
+
+      var priorityBadge = document.createElement("span");
+      priorityBadge.className = "badge";
+      priorityBadge.textContent = "Prioritaet: " + task.priority;
+      tags.appendChild(priorityBadge);
+
+      var statusBadge = document.createElement("span");
+      statusBadge.className = "badge";
+      statusBadge.textContent = "Status: " + task.status;
+      tags.appendChild(statusBadge);
+
+      content.appendChild(tags);
+      row.appendChild(toggle);
+      row.appendChild(content);
+      card.appendChild(row);
+      taskList.appendChild(card);
+    });
+  }
+
+  taskList.addEventListener("click", function (event) {
+    var card = event.target.closest(".task-card");
+    if (!card) return;
+    var taskId = card.dataset.id;
+    var actionToggle = event.target.closest("[data-action='toggle']");
+
+    if (actionToggle) {
+      var task = getTaskById(taskId);
+      if (!task) return;
+      task.status = task.status === "erledigt" ? "offen" : "erledigt";
+      renderTasks();
+      return;
+    }
+
+    openTaskDetail(taskId);
+  });
+
+  if (openTaskFilterSheetButton) {
+    openTaskFilterSheetButton.addEventListener("click", function () {
+      openTaskFilterSheet();
+    });
+  }
+
+  if (closeTaskFilterSheetButton) {
+    closeTaskFilterSheetButton.addEventListener("click", function () {
+      closeTaskSheets();
+    });
+  }
+
+  if (taskSheetBackdrop) {
+    taskSheetBackdrop.addEventListener("click", function () {
+      closeTaskSheets();
+    });
+  }
+
+  if (applyTaskFiltersButton) {
+    applyTaskFiltersButton.addEventListener("click", function () {
+      readTaskDraftFromForm();
+      appliedTaskFilters = cloneTaskFilters(draftTaskFilters);
+      updateTaskFilterSummary();
+      forceTaskEmpty = false;
+      renderTasks();
+      closeTaskSheets();
+    });
+  }
+
+  if (resetTaskFiltersButton) {
+    resetTaskFiltersButton.addEventListener("click", function () {
+      draftTaskFilters = {
+        courses: [],
+        priorities: [],
+        statuses: []
+      };
+      writeTaskDraftToForm();
+    });
+  }
+
+  if (closeTaskDetailButton) {
+    closeTaskDetailButton.addEventListener("click", function () {
+      taskDetailSheet.classList.remove("open");
+      taskSheetBackdrop.classList.remove("open");
+    });
+  }
+
+  if (openTaskEditorFromDetailButton) {
+    openTaskEditorFromDetailButton.addEventListener("click", function () {
+      if (!selectedTaskId) return;
+      openTaskEditor(selectedTaskId);
+    });
+  }
+
+  if (openTaskEditorNewButton) {
+    openTaskEditorNewButton.addEventListener("click", function () {
+      openTaskEditor(null);
+    });
+  }
+
+  if (closeTaskEditorButton) {
+    closeTaskEditorButton.addEventListener("click", function () {
+      closeTaskSheets();
+    });
+  }
+
+  if (saveTaskEditorButton) {
+    saveTaskEditorButton.addEventListener("click", function () {
+      var updated = {
+        id: editorTaskId || "task_" + String(Date.now()),
+        name: taskEditorName.value || "Neue Aufgabe",
+        course: taskEditorCourse.value || "Allgemein",
+        deadline: taskEditorDeadline.value || "offen",
+        priority: taskEditorPriority.value || "normal",
+        status: taskEditorStatus.value || "offen",
+        description: taskEditorDescription.value || ""
+      };
+
+      if (editorTaskId) {
+        var index = tasks.findIndex(function (task) {
+          return task.id === editorTaskId;
+        });
+        if (index > -1) {
+          tasks[index] = updated;
+        }
+      } else {
+        tasks.unshift(updated);
+      }
+
+      closeTaskSheets();
+      renderTasks();
+    });
+  }
+
+  if (markTaskDoneFromDetailButton) {
+    markTaskDoneFromDetailButton.addEventListener("click", function () {
+      if (!selectedTaskId) return;
+      var task = getTaskById(selectedTaskId);
+      if (!task) return;
+      task.status = "erledigt";
+      closeTaskSheets();
+      renderTasks();
+    });
+  }
+
+  if (toggleTaskEmptyButton) {
+    toggleTaskEmptyButton.addEventListener("click", function () {
+      forceTaskEmpty = !forceTaskEmpty;
+      if (forceTaskEmpty) {
+        forceTaskError = false;
+      }
+      closeTaskSheets();
+      renderTasks();
+    });
+  }
+
+  if (toggleTaskErrorButton) {
+    toggleTaskErrorButton.addEventListener("click", function () {
+      forceTaskError = !forceTaskError;
+      if (forceTaskError) {
+        forceTaskEmpty = false;
+      }
+      closeTaskSheets();
+      renderTasks();
+    });
+  }
+
+  if (retryTaskLoadButton) {
+    retryTaskLoadButton.addEventListener("click", function () {
+      forceTaskError = false;
+      closeTaskSheets();
+      renderTasks();
+    });
+  }
+
+  updateTaskFilterSummary();
+  renderTasks();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   setupStundenplan();
   setupMensaplan();
+  setupUebungsaufgaben();
 });

@@ -26,11 +26,11 @@
 ## Architektur
 
 - [Architekturentscheidungen](Architekturentscheidungen)
-- [Architekturentscheidung: State Management](Architekturentscheidung-StateManagement)
 - [Architektur-C4-Sichten](Architektur-C4-Sichten)
 - [ADR-001: Plattform Flutter](ADR-001-Plattform-Flutter)
 - [ADR-002: Datenquellenstrategie MVP](ADR-002-Datenquellenstrategie-MVP)
 - [ADR-003: Übungsaufgaben SQLite CRUD](ADR-003-Uebungsaufgaben-SQLite-CRUD)
+- [ADR-004: State Management mit Riverpod](ADR-004-State-Management-Riverpod)
 
 ## Team intern
 

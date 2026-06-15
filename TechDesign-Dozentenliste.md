@@ -24,6 +24,8 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Dozentenliste](Feature-Do
 - **Datenmodell:** Einträge enthalten:
   - Name, Titel (Prof./Dr./Assistant), Fachbereich, E-Mail
   - Optional: Bürostandort, Sprechstunden, Telefon, Fachgebiete, zugeordnete Kurse
+- **Bildmaterial:** Kein Bildmaterial (Profile Pictures) in MVP; Kontakt erfolgt ausschließlich über E-Mail und Sprechstunden.
+- **Sprechstunden-Verwaltung:** Statisch gepflegt im JSON/Quellcode (z.B. "Mo 10-12, Mi 14-16"). Keine dynamische Abfrage oder Buchungssystem im MVP.
 - **Datenzugriff:**
   - Beim App-Start wird die Datei aus dem App-Bundle gelesen und in ein internes Modell überführt
   - Live-Suche und Filterung erfolgt in-Memory
@@ -43,17 +45,18 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Dozentenliste](Feature-Do
 ## Offene Punkte
 
 - LDAP-Integration für Phase 2 planen
-- Bildmaterial für Dozenten (optional Profile Pictures)
-- Sprechstunden-Datenverwaltung (statisch oder dynamisch abrufbar?)
-- Adressdaten und Kartenverlinkung (Google Maps API?)
+- Adressdaten und Kartenverlinkung (Google Maps API?) — optional für Phase 1 oder Phase 2 unterscheiden
 - Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
-- Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus
+- Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus und Sync-Logik
 
 ## Nicht enthalten
 
-- ❌ Vollständige LDAP-/Hochschul-Integration im MVP
+- ❌ Vollständige LDAP-/Hochschul-Integration im MVP (Phase 2)
+- ❌ Bildmaterial / Profile Pictures für Dozenten im MVP
+- ❌ Dynamische Sprechstunden-Abfrage oder Buchungssystem im MVP (statisch gepflegt)
 - ❌ In-App-Chat oder Ticketing mit Dozierenden
 - ❌ Automatische Übersetzung von Kontaktinformationen
+- ❌ Google Maps / Kartenverlinkung für Büros (Phase 2 oder optional)
 
 ---
 
@@ -94,4 +97,4 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Dozentenliste](Feature-Do
 
 ---
 
-*Letzte Aktualisierung: 2026-06-14*
+*Letzte Aktualisierung: 2026-06-15*

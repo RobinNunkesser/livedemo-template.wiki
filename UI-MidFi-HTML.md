@@ -52,6 +52,77 @@ ui-midfi/
     - Aktive Filter als Chips
     - Vertikale Liste von Kurskarten
     - Bottom-Bar mit den vier Hauptbereichen
+- **Konkretes Strukturgerüst:**
+
+```html
+<body>
+    <header class="app-bar">
+        <h1>Stundenplan</h1>
+        <p>KW 24 · Mo 10.06. bis So 16.06.</p>
+    </header>
+
+    <main class="screen screen--schedule">
+        <section class="view-toggle" aria-label="Ansicht wechseln">
+            <button class="active">Woche</button>
+            <button>Tag</button>
+        </section>
+
+        <section class="filters" aria-label="Aktive Filter">
+            <button class="chip">Dozent</button>
+            <button class="chip">Raum</button>
+            <button class="chip">14-tägig</button>
+        </section>
+
+        <section class="course-list" aria-label="Kurse der Woche">
+            <article class="course-card">
+                <div class="course-card__header">
+                    <h2>Mathe 1</h2>
+                    <span>Mo 08:00–09:30</span>
+                </div>
+                <p>Raum 101 · Dr. M.</p>
+                <span class="badge">gKW</span>
+            </article>
+
+            <article class="course-card">
+                <div class="course-card__header">
+                    <h2>Programmieren</h2>
+                    <span>Mo 10:00–11:30</span>
+                </div>
+                <p>Raum 202 · Prof. S.</p>
+            </article>
+        </section>
+    </main>
+
+    <aside class="detail-sheet" aria-label="Kursdetails">
+        <h2>Mathe 1</h2>
+        <dl>
+            <dt>Zeit</dt><dd>08:00–09:30</dd>
+            <dt>Raum</dt><dd>101</dd>
+            <dt>Dozent</dt><dd>Dr. M.</dd>
+            <dt>Rhythmus</dt><dd>14-tägig, gKW</dd>
+        </dl>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+        <a class="active" href="stundenplan.html">Stundenplan</a>
+        <a href="mensaplan.html">Mensaplan</a>
+        <a href="uebungsaufgaben.html">Übungsaufgaben</a>
+        <a href="dozentenliste.html">Dozentenliste</a>
+    </nav>
+</body>
+```
+- **Detailansicht:**
+    - Öffnet als Bottom-Sheet oder als eigene Detailseite
+    - Enthält Kursname, Zeit, Raum, Dozent, Rhythmus und optionale Hinweise
+- **Zustände:**
+    - Leerzustand für „keine Kurse“
+    - Fehlerzustand bei fehlenden Daten
+    - Fokus-/Aktivzustand für ausgewählte Kurse
+- **Interaktionen:**
+    - Wechsel zwischen Woche und Tag
+    - Tippen auf Kurskarte öffnet Details
+    - Filter werden ein- und ausgeschaltet
+    - Zurück zur Listenansicht ohne Kontextverlust
 - **Kurskarte:**
     - Kursname
     - Uhrzeit

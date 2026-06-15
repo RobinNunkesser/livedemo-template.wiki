@@ -108,22 +108,12 @@ Nutzer können Dozenten und Ansprechpersonen einsehen, deren Kontaktinformatione
 
 ## Abnahme
 
-| Anforderung | Personas | Erfüllt | Bemerkung |
-|---|---|---|---|
-| D1 | Tim, Marco, Anja, Sarah | ☐ | Alle Dozenten sichtbar |
-| D2 | Tim, Marco | ☐ | Name, Titel, Fachbereich vorhanden |
-| D3 | Tim, Marco, Anja | ☐ | Detailseite mit Kontaktinfos |
-| D4 | Tim, Anja | ☐ | E-Mail-Versand funktioniert |
-| D5 | Marco, Tim | ☐ | Suche funktioniert |
-| D6 | Marco | ☐ | Kurs-Filter funktioniert |
-| D7 | Tim, Anja | ☐ | Sprechstunden angezeigt |
-| D8 | Tim | ☐ | Bürostandort sichtbar |
-| D9 | Sarah | ☐ | Barrierefreiheit getestet |
-| D10 | Alle | ☐ | Unvollständige Daten gekennzeichnet |
+Abnahmekriterien und Status werden zentral in der [Abnahmeübersicht](Abnahmeübersicht.md) gepflegt.
 
-**Abgenommen von:** *(Name)*  
-**Datum:** *(Datum)*  
-**Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+Fuer dieses Feature sind folgende IDs relevant:
+
+- D1 bis D10
+- Fokus auf D1, D3, D4 und D9
 
 ---
 

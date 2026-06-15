@@ -82,19 +82,12 @@ Nutzer können ihren aktuellen Stundenplan (Kursliste mit Zeiten und Orten) eins
 
 ## Abnahme
 
-| Anforderung | Personas | Erfüllt | Bemerkung |
-|---|---|---|---|
-| S1 | Marco, Tim, Sarah | ☐ | Alle Kurse sichtbar |
-| S2 | Marco, Tim | ☐ | Tages-/Wochenansicht umschaltbar |
-| S3 | Marco, Tim | ☐ | Kursdetails abrufbar |
-| S4 | Marco, Tim | ☐ | Filterfunktion nutzbar |
-| S5 | Marco, Tim | ☐ | 14-tägige Kurse korrekt angezeigt |
-| S6 | Sarah | ☐ | Barrierefreiheit getestet |
-| S7 | Alle | ☐ | Fehlerhinweis erscheint |
+Abnahmekriterien und Status werden zentral in der [Abnahmeübersicht](Abnahmeübersicht.md) gepflegt.
 
-**Abgenommen von:** *(Name)*  
-**Datum:** *(Datum)*  
-**Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+Fuer dieses Feature sind folgende IDs relevant:
+
+- S1 bis S7
+- Fokus auf S1, S2, S5 und S6
 
 ---
 

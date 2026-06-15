@@ -273,27 +273,12 @@ Falls Feature zu groß für einen Sprint ist, kann es in kleinere User Stories a
 
 ## Abnahme
 
-| Anforderung | Personas | Erfüllt | Bemerkung |
-|---|---|---|---|
-| A1 | Alle | ☐ | OpenMensa-API loaded, Daten sichtbar |
-| A2 | Alle | ☐ | Name + Preis angezeigt |
-| A3 | Alle | ☐ | Bilder/Platzhalter für alle Gerichte |
-| A4 | Anja, Dr. Julia | ☐ | 14 Allergene filterbar |
-| A5 | Anja, Dr. Julia | ☐ | Allergen-Namen lesbar, keine Codes |
-| A6 | Alle | ☐ | Zusatzstoffe filterbar |
-| A7 | Alle | ☐ | Mensa-Geschlossen-Meldung funktioniert |
-| A8 | Alle | ☐ | API-Fehler werden angezeigt |
-| A9 | Alle | ☐ | Validierung: Fehlerhafte Daten gefiltert |
-| A10 | Alle | ☐ | Desktop + Mobile funktionieren (Peter: Mobile-First) |
-| A11 | Sarah | ☐ | WCAG 2.1 AA erfüllt, Screenreader-Test |
-| A12 | Marco, Anja, Dr. Julia | ☐ | Allergie + Kategorie-Filter kombinierbar |
-| A13 | Alle | ☐ | Filter zurücksetzen funktioniert |
-| A14 | Anja, Dr. Julia | ☐ | Standardfilter lokal speichern funktioniert |
-| A15 | Anja, Dr. Julia | ☐ | Gespeicherte Filter werden automatisch angewendet |
+Abnahmekriterien und Status werden zentral in der [Abnahmeübersicht](Abnahmeübersicht.md) gepflegt.
 
-**Abgenommen von:** *(Name)*  
-**Datum:** *(Datum)*  
-**Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+Fuer dieses Feature sind insbesondere folgende IDs relevant:
+
+- A1 bis A15
+- Fokus auf A4, A5, A11, A14 und A15
 
 ---
 

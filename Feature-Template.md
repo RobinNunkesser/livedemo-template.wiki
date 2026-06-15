@@ -71,14 +71,12 @@ Kurze Beschreibung des Nutzens und des fachlichen Ziels des Features.
 
 ## Abnahme
 
-| Anforderung | Personas | Erfüllt | Bemerkung |
-|---|---|---|---|
-| <K1> | <Liste> | ☐ | |
-| <K2> | <Liste> | ☐ | |
+Abnahmekriterien und Status werden zentral in der [Abnahmeübersicht](Abnahmeübersicht.md) gepflegt.
 
-**Abgenommen von:** *(Name)*
-**Datum:** *(Datum)*
-**Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+Fuer dieses Feature sind folgende IDs relevant:
+
+- <K1> bis <KX>
+- Fokus auf <kritische IDs>
 
 ---
 

@@ -117,23 +117,12 @@ Nutzer können ihre Übungsaufgaben und Hausarbeiten zentral verwalten, Deadline
 
 ## Abnahme
 
-| Anforderung | Personas | Erfüllt | Bemerkung |
-|---|---|---|---|
-| Ü1 | Marco, Anja, Tim, Sarah | ☐ | Alle Aufgaben sichtbar |
-| Ü2 | Marco, Anja | ☐ | Nach Deadline sortiert |
-| Ü3 | Marco, Anja | ☐ | Erledigt-Status funktioniert |
-| Ü4 | Marco, Anja | ☐ | Kurs-Filter funktioniert |
-| Ü5 | Marco | ☐ | Priorität-Sortierung funktioniert |
-| Ü6 | Tim | ☐ | Details-View zeigt Aufgabenbeschreibung |
-| Ü7 | Sarah | ☐ | Barrierefreiheit getestet |
-| Ü8 | Alle | ☐ | Überfällige Aufgaben hervorgehoben |
-| Ü9 | Alle | ☐ | Leerer Zustand mit Hinweis |
-| Ü10 | Marco, Anja, Tim, Sarah | ☐ | Neue Aufgabe wird lokal gespeichert |
-| Ü11 | Marco, Anja, Tim, Sarah | ☐ | Bearbeiten/Löschen funktioniert inkl. Bestätigung |
+Abnahmekriterien und Status werden zentral in der [Abnahmeübersicht](Abnahmeübersicht.md) gepflegt.
 
-**Abgenommen von:** *(Name)*  
-**Datum:** *(Datum)*  
-**Unterschrift / Bestätigung:** *(Kommentar oder Unterschrift)*
+Fuer dieses Feature sind folgende IDs relevant:
+
+- Ü1 bis Ü11
+- Fokus auf Ü1, Ü2, Ü3, Ü10 und Ü11
 
 ---
 

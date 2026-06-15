@@ -36,6 +36,7 @@
 
 - [Way of Working](WayOfWorking)
 - [Stakeholderanalyse](Stakeholderanalyse)
+- [Abnahmeübersicht](Abnahmeübersicht)
 
 ## Vorlagen
 

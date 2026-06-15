@@ -201,6 +201,8 @@ Nicht verwendet werden soll ein kompletter „finaler“ Material-Look. Der Prot
 
 Für den ersten HTML-Mid-Fi-Prototyp sollte nur `stundenplan.html` gebaut werden. Die anderen Bereiche werden zunächst als einfache Navigationseinträge oder Platzhalter angelegt, damit der Review-Fokus auf einem Flow bleibt.
 
+Aktueller Stand: Der Wechsel zwischen Wochen- und Tagesansicht ist im HTML-Prototyp bereits umgesetzt und rendert unterschiedliche Kursdaten.
+
 ## Nächster Schritt
 
 Wenn dieses Layout passt, kann daraus ein erster HTML-Prototyp gebaut werden. Danach lassen sich gezielt einzelne Screens in Mid-Fi verfeinern, ohne schon auf Hi-Fi zu wechseln.

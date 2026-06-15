@@ -10,7 +10,7 @@
     <div class="mobile-shell">
       <header class="app-bar">
         <h1>Stundenplan</h1>
-        <p>KW 24 · Mo 10.06. bis So 16.06.</p>
+        <p id="scheduleRange">KW 24 · Mo 10.06. bis So 16.06.</p>
       </header>
 
       <main class="content">
@@ -33,45 +33,7 @@
           <button id="toggleEmpty" class="button">Leerzustand testen</button>
         </div>
 
-        <section id="courseList" aria-label="Kurse der Woche">
-          <article
-            class="card course-card"
-            data-name="Mathe 1"
-            data-time="Mo 08:00-09:30"
-            data-room="Raum 101"
-            data-lecturer="Dr. M."
-            data-rhythm="14-taegig, gKW"
-          >
-            <h2>Mathe 1</h2>
-            <div class="meta">Mo 08:00-09:30 · Raum 101 · Dr. M.</div>
-            <span class="badge">gKW</span>
-          </article>
-
-          <article
-            class="card course-card"
-            data-name="Programmieren"
-            data-time="Mo 10:00-11:30"
-            data-room="Raum 202"
-            data-lecturer="Prof. S."
-            data-rhythm="woechentlich"
-          >
-            <h2>Programmieren</h2>
-            <div class="meta">Mo 10:00-11:30 · Raum 202 · Prof. S.</div>
-          </article>
-
-          <article
-            class="card course-card"
-            data-name="Englisch"
-            data-time="Di 14:00-15:30"
-            data-room="Raum 303"
-            data-lecturer="Prof. J."
-            data-rhythm="14-taegig, uKW"
-          >
-            <h2>Englisch</h2>
-            <div class="meta">Di 14:00-15:30 · Raum 303 · Prof. J.</div>
-            <span class="badge">uKW</span>
-          </article>
-        </section>
+        <section id="courseList" aria-label="Kurse" aria-live="polite"></section>
 
         <section id="emptyState" class="empty" style="display: none" aria-label="Leerzustand">
           Fuer diesen Zeitraum sind keine Kurse eingetragen.

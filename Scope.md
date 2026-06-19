@@ -29,6 +29,7 @@ Diese Dinge werden in dieser Version bewusst nicht umgesetzt:
 - Nutzerverwaltung oder Authentifizierung (kein Login erforderlich)
 - Geraeteuebergreifende Synchronisierung persoenlicher Filtereinstellungen (nur lokale Speicherung)
 - Direkter Kontakt zu IT-Betrieb oder Mensa/Servicebereich
+- Mehrsprachigkeit der UI (MVP ist Deutsch; Englisch ist explizit out of scope)
 
 ---
 

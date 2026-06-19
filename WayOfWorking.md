@@ -31,8 +31,17 @@ Das Team hält hier fest, wie es zusammenarbeitet. Kein Prozesshandbuch – nur 
 
 | Punkt | Vereinbarung | Begründung |
 |---|---|---|
-| Hauptkanal | *(offen – Teamräume vorhanden)* | |
-| Regelmäßige Treffen | *(offen – nach Bedarf)* | |
+| Hauptkanal | Microsoft Teams (Teamraum "CampusFlow") | Bereits vorhanden, niedrigschwellige Abstimmung im Semesteralltag |
+| Regelmäßige Treffen | Woechentlicher Fixtermin (30 Min) + Ad-hoc bei Bedarf | Verbindlicher Takt fuer schnelle Entscheidungen ohne Overhead |
+
+---
+
+## CI
+
+| Punkt | Vereinbarung | Begründung |
+|---|---|---|
+| CI-Plattform | GitHub Actions | Native Integration in Repository und Pull/Push-Workflows |
+| Mindest-Pipeline | Format, Lint, Tests bei Push auf main | Fehler frueh erkennen und main stabil halten |
 
 ---
 
@@ -80,4 +89,4 @@ Jedes Feature durchläuft eine formale Abnahme durch den Kunden / die Dozierende
 
 ## Offene Punkte
 
-- Kommunikationskanal (Teamräume vorhanden, konkrete Plattform noch offen)
+- Aktuell keine offenen Prozesspunkte.

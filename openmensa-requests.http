@@ -1,0 +1,39 @@
+### Studentenwerk Dresden OpenMensa API Smoke Checks
+### Base URL used by MVP
+@baseUrl = https://api.studentenwerk-dresden.de/openmensa/v2
+@canteenId = 6
+@today = 2026-06-19
+
+### 1) API reachable + canteen exists
+GET {{baseUrl}}/canteens/{{canteenId}}
+Accept: application/json
+
+### 2) Days endpoint reachable
+GET {{baseUrl}}/canteens/{{canteenId}}/days
+Accept: application/json
+
+### 3) Meals for a specific day (adjust @today as needed)
+GET {{baseUrl}}/canteens/{{canteenId}}/days/{{today}}/meals
+Accept: application/json
+
+### Manual validation checklist
+### Request 1: GET /canteens/{id}
+### - Expected status: 200
+### - Minimal fields: id, name
+### - Optional useful fields: city, address, coordinates
+
+### Request 2: GET /canteens/{id}/days
+### - Expected status: 200
+### - Response type: JSON array
+### - Minimal fields per entry: date, closed
+
+### Request 3: GET /canteens/{id}/days/{date}/meals
+### - Expected status: 200
+### - Response type: JSON array
+### - Minimal fields per meal: id, name, category, prices
+### - Minimal price fields (at least one present): students | employees | pupils | others
+
+### Troubleshooting quick hints
+### - 404 on /canteens/{id}: canteen ID wrong or endpoint changed
+### - Empty meals array: valid response, likely no meals published for that day
+### - 5xx: backend issue, retry later and capture timestamp for evidence

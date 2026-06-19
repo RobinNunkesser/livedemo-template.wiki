@@ -42,13 +42,13 @@ Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschriebe
 ### Vorbedingung
 - CampusFlow-App ist auf Desktop oder Mobilgerät installiert
 - Nutzer hat Internetverbindung
-- OpenMensa-API (canteen ID 6) ist erreichbar
+- OpenMensa-kompatible API des Studentenwerks Dresden (`https://api.studentenwerk-dresden.de/openmensa/v2`, canteen ID 6) ist erreichbar
 - Der aktuelle Tag ist ein Werktag und die Mensa hat regulär geöffnet
 
 ### Hauptfluss (HF): Speisen des heutigen Tages anzeigen
 
 1. Nutzer öffnet CampusFlow-App auf der Startseite
-2. System lädt automatisch Mensaplan für **das heutige Datum** (Datenquelle: OpenMensa-API, Canteen ID 6)
+2. System lädt automatisch Mensaplan für **das heutige Datum** (Datenquelle: `https://api.studentenwerk-dresden.de/openmensa/v2`, Canteen ID 6)
 3. System erhält Speisenliste als JSON mit: Gericht-ID, Name, Kategorie, Preisen, optionalen Bild-URLs, Allergenen, Zusatzstoffen
 4. System stellt dar:
    - **Gerichtname** (z.B. "Hähnchen-Curry mit Reis")
@@ -89,7 +89,7 @@ Die UI-Architektur ist zentral in [UI-Architektur](UI-Architektur.md) beschriebe
 
 4c. System **filtert Speisenliste**: Zeigt nur Gerichte, die KEINE der gewählten Allergene enthalten
    - Gefilterte Speisen sind mit grünem Checkmark oder ähnlich gekennzeichnet
-   - Geblockte Speisen sind ausgegraut oder ausgeblendet
+   - Geblockte Speisen werden ausgeblendet
 
 4d. Nutzer sieht gefilterte Liste
 

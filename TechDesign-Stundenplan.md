@@ -20,6 +20,7 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stun
   - State Management erfolgt zentral mit Riverpod (siehe Architekturentscheidung)
   - Ziel: Klare Trennung von Präsentation (Widgets), Steuerung (Provider/StateNotifier) und Daten (Model)
 - **Datenhaltung (Phase 1):** Manuelle Liste im Quellcode oder JSON-Datei, lokal gebündelt mit der App
+- **Seed-Daten in Sprint 1:** Fuer die erste Implementierung werden bewusst erfundene Seed-Daten verwendet; produktive Echtdaten sind nicht Voraussetzung fuer Sprint 1.
 - **Datenhaltung (Phase 2, später):** Remote-Quelle mit lokalem Fallback möglich
 - **Datenmodell:** Einträge enthalten:
   - Kursname, Zeit, Wochentag, Raum, Dozent (Pflichtfelder)
@@ -45,9 +46,13 @@ Dieses Dokument ergänzt die fachliche Seite [Feature: Stundenplan](Feature-Stun
 
 ## Offene Punkte
 
-- Fehlerbehandlung bei fehlerhaften oder fehlenden Daten
 - Datenschutz/DSGVO bei personenbezogenen Daten
 - Migration zu Remote-Quelle (Phase 2): Aktualisierungsmechanismus und Fallback-Logik
+
+## Fehlerverhalten fuer statische Daten
+
+- Bei fehlerhaften oder fehlenden statischen Stundenplan-Daten (JSON/App-Bundle) wird der Import hart mit Exception beendet.
+- Grund: Die Daten sind Teil des ausgelieferten Artefakts; fehlerhafte Daten gelten als Build-/Release-Fehler und sollen frueh sichtbar scheitern.
 
 ## Nicht enthalten
 

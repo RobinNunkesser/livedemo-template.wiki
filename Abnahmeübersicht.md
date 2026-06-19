@@ -21,6 +21,7 @@ Zentrale Abnahmematrix fuer alle Features. Diese Seite ist die verbindliche Quel
 | Mensaplan | A13 | Filter zuruecksetzen funktioniert | Alle | Soll | ☐ |  |  |
 | Mensaplan | A14 | Standardfilter lokal speichern funktioniert | Anja, Dr. Julia | Soll | ☐ |  |  |
 | Mensaplan | A15 | Gespeicherte Filter werden automatisch angewendet | Anja, Dr. Julia | Soll | ☐ |  |  |
+| Mensaplan | A16 | Kategorie-Filter funktioniert (Fleisch/Fisch/Vegetarisch/Vegan usw.) | Marco, Alle | Soll | ☐ |  |  |
 | Stundenplan | S1 | Alle Kurse der Woche sichtbar | Marco, Tim, Sarah | Muss | ☐ |  |  |
 | Stundenplan | S2 | Tages- und Wochenansicht umschaltbar | Marco, Tim | Muss | ☐ |  |  |
 | Stundenplan | S3 | Kursdetails abrufbar | Marco, Tim | Soll | ☐ |  |  |

@@ -15,6 +15,7 @@ Diese Seite beschreibt die UI-Struktur von CampusFlow so, dass Stakeholder früh
 ## Einstieg
 
 - Die App kann direkt im Bereich **Stundenplan** starten.
+- In Sprint 1 ist der Stundenplan-Startscreen zunaechst ein Mock-/Platzhalter-Screen; der erste vollstaendige vertikale Slice liegt im Mensaplan.
 - Eine separate Startseite ist für die MVP-Planung nicht erforderlich.
 - Bereich **Weitere Infos / Team intern** ist kein Nutzer-Screen, sondern nur für interne Wiki-Inhalte relevant.
 
